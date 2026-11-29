@@ -1,4 +1,6 @@
 import './style.css';
+import {mountGestures} from './gesture.js';
+import {Vector3} from 'three';
 import {SpecimenView} from './viewer.js';
 import {schema,inspectGLB,distance,validateRecord,safeAsset,saveDownload} from './data.js';
 const $=id=>document.getElementById(id), views=[], records=new Map();let catalog=[],active=0,comparing=false,tool='navigate',pending=null,editing=null,syncing=false;
@@ -57,6 +59,24 @@ async function init(){
 try{const response=await fetch('./specimens.json');if(!response.ok)throw Error(`Catalog unavailable (${response.status}). Open a local GLB to continue.`);const data=await response.json();catalog=Array.isArray(data.specimens)?data.specimens:[];if(catalog.some(s=>typeof s.id!=='string'||typeof s.file!=='string'||typeof s.title!=='string'))throw Error('Invalid specimen catalog.');}catch(e){notice(e.message);catalog=[];}
 try{const v=makeView(0);setActive(0);toggleComparison(false);applyLight();if(catalog[0]){v.select.value=catalog[0].id;await loadCatalog(v,catalog[0]);}}catch(e){notice('3D initialization failed: '+e.message);document.querySelectorAll('main button, main input, main select, main textarea').forEach(el=>el.disabled=true);}
 }
+mountGestures({
+ host:document.querySelector('.lighting'),
+ getTarget:()=>{const v=current();return tool==='navigate'&&v?.root&&!$('marker-dialog').open?v:null;},
+ apply:(v,g)=>{
+  const linked=comparing&&$('linked').checked;
+  const targets=linked?views.filter(o=>o.root):[v];
+  for(const o of targets)o.spinning=false;
+  if(g.zoom){v.camera.zoom=Math.max(.1,Math.min(40,v.camera.zoom*g.zoom));v.camera.updateProjectionMatrix();cameraChanged(v);}
+  else{
+   const up=new Vector3(0,1,0).applyQuaternion(v.camera.quaternion);
+   const right=new Vector3(1,0,0).applyQuaternion(v.camera.quaternion);
+   v.pivot.rotateOnWorldAxis(up,g.dx);v.pivot.rotateOnWorldAxis(right,g.dy);
+   for(const o of targets)if(o!==v)o.pivot.quaternion.copy(v.pivot.quaternion);
+  }
+  for(const o of targets)o.dirty=true;
+  updateRotation();
+ }
+});
 init();
 // Small read-only diagnostic surface for repeatable browser QA.
 window.fieldworkDiagnostics=()=>views.map(v=>({loaded:!!v.root,fingerprint:v.fingerprint,center:v.center?.toArray(),rotation:v.pivot?.rotation.y,orthographic:v.camera.isOrthographicCamera,markers:v.record?.markers.length,measurements:v.record?.measurements.length,meshCount:v.meshes?.length}));
