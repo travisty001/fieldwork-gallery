@@ -21,11 +21,11 @@ export function gestureDiagnostics(){
    ctx.strokeStyle=hand.pinched?'#e8d5a7':'#9ac9ff';ctx.lineWidth=2;
    for(const [a,b] of edges){ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.stroke();}
    for(let i=0;i<21;i++){ctx.beginPath();ctx.arc(...xy(i),i===4||i===8?5:3,0,Math.PI*2);ctx.fillStyle=i===4||i===8?'#fff':'#9ac9ff';ctx.fill();}
-   ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(...xy(4));ctx.lineTo(...xy(8));ctx.stroke();ctx.setLineDash([]);
-   ctx.font='bold 14px monospace';ctx.fillStyle='#fff';ctx.fillText(hand.pinched?'PINCHED':'OPEN',Math.max(4,Math.min(w-75,hand.x*w)),Math.max(16,hand.y*h-15));
+   if(hand.pointing){const [x,y]=xy(8);ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(x,y,11,0,Math.PI*2);ctx.stroke();}ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(...xy(4));ctx.lineTo(...xy(8));ctx.stroke();ctx.setLineDash([]);
+   ctx.font='bold 14px monospace';ctx.fillStyle='#fff';ctx.fillText(hand.pinched?'PINCHED':hand.pointing?'POINTING':'OPEN',Math.max(4,Math.min(w-75,hand.x*w)),Math.max(16,hand.y*h-15));
   }
   const lines=['STATE: '+state,'Hands: '+hands.length+' | Inference: '+(t?hz.toFixed(1)+' Hz':'—'),'Target: '+(target?('View '+(target.index?'B':'A')):'None'),'COMMAND: '+(command?(command.zoom?'ZOOM ×'+command.zoom.toFixed(3):'YAW '+(command.dx*180/Math.PI).toFixed(2)+'°  PITCH '+(command.dy*180/Math.PI).toFixed(2)+'°'):'None / hold')];
-  for(const [i,hand] of hands.entries())lines.push('', 'Hand '+(i+1)+' (screen order): '+(hand.pinched?'PINCHED':'OPEN'),'Pinch ratio: '+hand.ratio.toFixed(3)+' | engage < 0.30 / release ≥ 0.42','Grip X/Y: '+hand.x.toFixed(3)+' / '+hand.y.toFixed(3));
+  for(const [i,hand] of hands.entries())lines.push('', 'Hand '+(i+1)+' (screen order): '+(hand.pinched?'PINCHED':hand.pointing?'POINTING':'OPEN'),'Pinch ratio: '+hand.ratio.toFixed(3)+' | engage < 0.30 / release ≥ 0.42','Index tip X/Y: '+hand.x.toFixed(3)+' / '+hand.y.toFixed(3),'Index straightness: '+hand.index.toFixed(2)+' | Other fingers: '+[hand.middle,hand.ring,hand.pinky].map(v=>v.toFixed(2)).join(' / '));
   readout.textContent=lines.join('\n');
   if(state!==lastState){lastState=state;history.textContent=(new Date().toLocaleTimeString()+'  '+state+'\n'+history.textContent).split('\n').slice(0,9).join('\n');}
  }
