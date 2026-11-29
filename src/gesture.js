@@ -1,16 +1,18 @@
 // Optional, local-only webcam input. No camera frames leave this browser.
+import {gestureDiagnostics} from './gesture-diagnostics.js';
 const CDN='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';
 const MODEL='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function mountGestures({host,getTarget,apply}){
  const panel=document.createElement('div');panel.className='gesture-panel';
- panel.innerHTML='<div class="gesture-head"><button type="button" aria-pressed="false">Hand control</button><span class="tag" role="status">OFF</span></div><div class="gesture-details" hidden><video muted playsinline autoplay aria-label="Local camera preview"></video><div><p class="hint">Pinch + move to rotate · two pinches to zoom · release to lock.</p><label class="gesture-sensitivity">Sensitivity <input type="range" min="0.5" max="2" step="0.1" value="1"></label><p class="hint gesture-message"></p></div></div>';
+ panel.innerHTML='<div class="gesture-head"><button type="button" aria-pressed="false">Hand control</button><span class="tag" role="status">OFF</span><button type="button" class="gesture-dev">Dev view ↗</button></div><div class="gesture-details" hidden><video muted playsinline autoplay aria-label="Local camera preview"></video><div><p class="hint">Pinch + move to rotate · two pinches to zoom · release to lock.</p><label class="gesture-sensitivity">Sensitivity <input type="range" min="0.5" max="2" step="0.1" value="1"></label><p class="hint gesture-message"></p></div></div>';
  host.prepend(panel);
  const button=panel.querySelector('button'),status=panel.querySelector('.tag'),details=panel.querySelector('.gesture-details'),video=panel.querySelector('video'),message=panel.querySelector('.gesture-message'),sensitivity=panel.querySelector('input');
+ const debug=gestureDiagnostics();panel.querySelector('.gesture-dev').onclick=()=>{if(!debug.open()){details.hidden=false;message.textContent='Allow popups for this site, then try Dev view again.';}};
  let engine,stream,enabled=false,epoch=0,raf=0,lastTime=0,lastVideo=-1,previous=null,mode='',pinches=[];
  const show=(s,m='')=>{if(status.textContent!==s)status.textContent=s;if(message.textContent!==m)message.textContent=m;};
- function stop(){enabled=false;epoch++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;engine?.close();engine=null;previous=null;pinches=[];mode='';button.textContent='Hand control';button.setAttribute('aria-pressed','false');details.hidden=true;show('OFF');}
+ function stop(){enabled=false;epoch++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;engine?.close();engine=null;previous=null;pinches=[];mode='';button.textContent='Hand control';button.setAttribute('aria-pressed','false');details.hidden=true;show('OFF');debug.update(video);}
  async function start(){
   enabled=true;const token=++epoch;button.textContent='Stop hands';button.setAttribute('aria-pressed','true');details.hidden=false;show('STARTING','Allow webcam access. Loading hand tracking…');
   try{
@@ -23,7 +25,7 @@ export function mountGestures({host,getTarget,apply}){
    if(token!==epoch)return;
    const detector=await HandLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.55,minHandPresenceConfidence:.55,minTrackingConfidence:.55});
    if(token!==epoch){detector.close();return;}engine=detector;lastTime=0;lastVideo=-1;show('READY','Open a GLB and pinch to grab.');raf=requestAnimationFrame(tick);
-  }catch(e){if(token===epoch){stop();details.hidden=false;show('ERROR',e.message||'Camera initialization failed.');}}
+  }catch(e){if(token===epoch){stop();details.hidden=false;show('ERROR',e.message||'Camera initialization failed.');debug.update(video,[],'ERROR');}}
  }
  function tick(t){
   if(!enabled||!engine)return;
@@ -35,17 +37,18 @@ export function mountGestures({host,getTarget,apply}){
    const hands=engine.detectForVideo(video,t).landmarks||[];
    const ordered=hands.map(h=>({h,x:1-(h[4].x+h[8].x)/2,y:(h[4].y+h[8].y)/2})).sort((a,b)=>a.x-b.x);
    if(ordered.length!==pinches.length){pinches=[];previous=null;}
-   const grabbed=ordered.filter(({h},i)=>{const ratio=dist(h[4],h[8])/Math.max(.001,dist(h[0],h[9]));return pinches[i]=ratio<(pinches[i]?.42:.30);});
-   if(!target||!grabbed.length){previous=null;mode='';show(target?'READY':'WAITING',target?'Release locks the view. Pinch to grab.':'Open a GLB and choose Navigate.');return;}
+   const grabbed=ordered.filter((hand,i)=>{hand.ratio=dist(hand.h[4],hand.h[8])/Math.max(.001,dist(hand.h[0],hand.h[9]));hand.pinched=pinches[i]=hand.ratio<(pinches[i] ? .42 : .30);return hand.pinched;});
+   let command=null;
+   if(!target||!grabbed.length){previous=null;mode='';show(target?'READY':'WAITING',target?'Release locks the view. Pinch to grab.':'Open a GLB and choose Navigate.');debug.update(video,ordered,!hands.length?'NO HAND':!target?'WAITING':'READY',null,target,t);return;}
    const nextMode=grabbed.length===2?'ZOOM':'ROTATE';
    const point=nextMode==='ZOOM'?{d:Math.hypot(grabbed[0].x-grabbed[1].x,grabbed[0].y-grabbed[1].y)}:grabbed[0];
    if(previous&&mode===nextMode&&previous.target===target){
     const gain=Number(sensitivity.value);
-    if(nextMode==='ZOOM'&&previous.d>.03&&point.d>.03){const ratio=clamp(Math.pow(point.d/previous.d,gain),.85,1.18);if(Math.abs(ratio-1)>.012)apply(target,{zoom:ratio});}
-    else if(nextMode==='ROTATE'){const dx=point.x-previous.x,dy=point.y-previous.y;if(Math.hypot(dx,dy)>.004&&Math.hypot(dx,dy)<.18)apply(target,{dx:clamp(dx*gain*5,-.25,.25),dy:clamp(dy*gain*5,-.25,.25)});}
+    if(nextMode==='ZOOM'&&previous.d>.03&&point.d>.03){const ratio=clamp(Math.pow(point.d/previous.d,gain),.85,1.18);if(Math.abs(ratio-1)>.012)apply(target,command={zoom:ratio});}
+    else if(nextMode==='ROTATE'){const dx=point.x-previous.x,dy=point.y-previous.y;if(Math.hypot(dx,dy)>.004&&Math.hypot(dx,dy)<.18)apply(target,command={dx:clamp(dx*gain*5,-.25,.25),dy:clamp(dy*gain*5,-.25,.25)});}
    }
-   previous={...point,target};mode=nextMode;show(nextMode,'Release pinch to hold the current pose.');
-  }catch(e){stop();details.hidden=false;show('ERROR',e.message||'Hand tracking interrupted.');}
+   previous={...point,target};mode=nextMode;show(nextMode,'Release pinch to hold the current pose.');debug.update(video,ordered,nextMode,command,target,t);
+  }catch(e){stop();details.hidden=false;show('ERROR',e.message||'Hand tracking interrupted.');debug.update(video,[],'ERROR');}
  }
  button.onclick=()=>enabled?stop():start();
  document.addEventListener('visibilitychange',()=>{if(document.hidden){previous=null;mode='';}});
