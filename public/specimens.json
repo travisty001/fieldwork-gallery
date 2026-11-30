@@ -24,11 +24,11 @@
     {
       "id": "TD-002",
       "title": "Belle of the Ball",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/belleoftheball-viewer-2k.glb",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/belleoftheball.glb",
       "description": "Original research surface scan.",
       "uncertainty": "Identification not established.",
       "images": [],
-      "scan": "Mobile-compatible 2048-pixel textures; original geometry and UV coordinates retained exactly. Full-resolution source preserved separately."
+      "scan": "Original full-resolution 8192-pixel textures and geometry retained."
     },
     {
       "id": "TD-003",
