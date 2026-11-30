@@ -21,4 +21,11 @@ export function validateRecord(r,fingerprint){
  return {schema,fingerprint,markers:r.markers.map(m=>({id:crypto.randomUUID(),position:m.position,label:m.label,note:m.note})),measurements:r.measurements.map(m=>({id:crypto.randomUUID(),a:m.a,b:m.b})),metadata:r.metadata,mmPerUnit:r.mmPerUnit,scaleSource:typeof r.scaleSource==='string'?r.scaleSource:''};
 }
 export function safeAsset(path){if(typeof path!=='string'||!path||path.startsWith('/')||path.split('/').includes('..'))throw Error('Catalog assets must use relative paths.');const u=new URL(path,document.baseURI);if(u.origin!==location.origin)throw Error('Catalog assets must be hosted with this gallery.');return u.href;}
+// HTTPS model storage is supported independently of local supporting-image paths.
+export function modelAsset(path,base=document.baseURI){
+ if(typeof path!=='string'||!path.trim())throw Error('Missing model URL.');
+ if(!/^[a-z][a-z0-9+.-]*:/i.test(path)){if(path.startsWith('/')||path.includes('\\')||path.split('/').includes('..'))throw Error('Invalid relative model path.');const u=new URL(path,base);if(u.origin!==new URL(base).origin)throw Error('Invalid relative model origin.');return u.href;}
+ const u=new URL(path);if(u.protocol!=='https:'||u.username||u.password||u.hash)throw Error('External models require an HTTPS URL without credentials or a fragment.');
+ return u.href;
+}
 export function saveDownload(value,name){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
