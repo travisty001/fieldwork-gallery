@@ -67,10 +67,11 @@ mountGestures({
   const targets=linked?views.filter(o=>o.root):[v];
   for(const o of targets)o.spinning=false;
   if(g.zoom){v.camera.zoom=Math.max(.1,Math.min(40,v.camera.zoom*g.zoom));v.camera.updateProjectionMatrix();cameraChanged(v);}
-  else{
+  if(g.dx||g.dy||g.roll){
    const up=new Vector3(0,1,0).applyQuaternion(v.camera.quaternion);
    const right=new Vector3(1,0,0).applyQuaternion(v.camera.quaternion);
-   v.pivot.rotateOnWorldAxis(up,g.dx);v.pivot.rotateOnWorldAxis(right,g.dy);
+   v.pivot.rotateOnWorldAxis(up,g.dx||0);v.pivot.rotateOnWorldAxis(right,g.dy||0);
+   if(g.roll)v.pivot.rotateOnWorldAxis(new Vector3(0,0,1).applyQuaternion(v.camera.quaternion),-g.roll);
    for(const o of targets)if(o!==v)o.pivot.quaternion.copy(v.pivot.quaternion);
   }
   for(const o of targets)o.dirty=true;
