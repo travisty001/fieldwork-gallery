@@ -20,6 +20,22 @@
       "description": "Previously published reference scan.",
       "uncertainty": "Identification not established.",
       "images": []
+    },
+    {
+      "id": "TD-002",
+      "title": "Belle of the Ball",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/belleoftheball.glb",
+      "description": "Original research surface scan.",
+      "uncertainty": "Identification not established.",
+      "images": []
+    },
+    {
+      "id": "TD-003",
+      "title": "model.glb",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/model.glb",
+      "description": "Original research surface scan.",
+      "uncertainty": "Identification not established.",
+      "images": []
     }
   ]
 }
