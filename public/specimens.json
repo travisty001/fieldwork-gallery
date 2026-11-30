@@ -37,6 +37,16 @@
       "description": "Original research surface scan.",
       "uncertainty": "Identification not established.",
       "images": []
+    },
+    {
+      "id": "TD-004",
+      "title": "300head2",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/300head2.glb",
+      "description": "Research surface scan, cleaned and texture-rebaked.",
+      "scan": "Photographic texture-only graft; original geometry and normal maps retained according to GLB metadata.",
+      "uncertainty": "Identification not established; reconstructed texture patch is not independent surface evidence.",
+      "images": []
     }
-  ]
+  ],
+  "defaultSpecimen": "TD-004"
 }

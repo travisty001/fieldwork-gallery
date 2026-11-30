@@ -3,9 +3,9 @@ import {mountGestures} from './gesture.js';
 import {Vector3} from 'three';
 import {SpecimenView} from './viewer.js';
 import {schema,inspectGLB,distance,validateRecord,safeAsset,modelAsset,saveDownload} from './data.js';
-const $=id=>document.getElementById(id), views=[], records=new Map();let catalog=[],active=0,comparing=false,tool='navigate',pending=null,editing=null,syncing=false;
-const state={azimuth:45,elevation:40,strength:3,ambient:.65,opposing:.4};let preset='studio';
-const presets={studio:[45,40,3,.65,.4],raking:[75,8,3.5,.12,0],cross:[65,18,2.8,.18,2.2],silhouette:[180,0,0,0,0],flat:[0,45,0,2,0]};
+const $=id=>document.getElementById(id), views=[], records=new Map();let catalog=[],defaultSpecimen=null,active=0,comparing=false,tool='navigate',pending=null,editing=null,syncing=false;
+const state={azimuth:75,elevation:5,strength:3.5,ambient:.12,opposing:0};let preset='raking';
+const presets={studio:[45,40,3,.65,.4],raking:[75,5,3.5,.12,0],cross:[65,18,2.8,.18,2.2],silhouette:[180,0,0,0,0],flat:[0,45,0,2,0]};
 const fieldNames={description:'Description',provenance:'Provenance / locality',acquisition:'Acquisition details',measurements:'Reported dimensions',scan:'Scan information',observations:'Visible observations',uncertainty:'Uncertainty / interpretation'};
 function notice(s){$('notice').textContent=s;}
 function current(){return views[active];}
@@ -56,8 +56,8 @@ $('export').onclick=()=>{const v=current();saveDownload({...v.record,specimenId:
 $('import').onchange=async e=>{const file=e.target.files[0],v=current();if(!file)return;try{if(!v?.record)throw Error('Open the matching GLB before importing a record.');if(file.size>5e6)throw Error('Record exceeds the 5 MB import limit.');const record=validateRecord(JSON.parse(await file.text()),v.fingerprint);if(!confirm('Replace this specimen’s current browser notes and calibration with the imported record? Export first if you need to keep both.'))return;v.record=record;persist(v);v.setRecord(record);renderRecord();notice('Record imported and matched to the exact scan fingerprint.');}catch(err){notice(err.message);}finally{e.target.value='';}};
 let last=0;function frame(t){requestAnimationFrame(frame);const dt=last?Math.min((t-last)/1000,.1):0;last=t;if(document.hidden)return;views.forEach(v=>v.draw(dt));}requestAnimationFrame(frame);
 async function init(){
-try{const response=await fetch('./specimens.json');if(!response.ok)throw Error(`Catalog unavailable (${response.status}). Open a local GLB to continue.`);const data=await response.json();catalog=Array.isArray(data.specimens)?data.specimens:[];if(catalog.some(s=>typeof s.id!=='string'||typeof s.file!=='string'||typeof s.title!=='string'))throw Error('Invalid specimen catalog.');}catch(e){notice(e.message);catalog=[];}
-try{const v=makeView(0);setActive(0);toggleComparison(false);applyLight();if(catalog[0]){v.select.value=catalog[0].id;await loadCatalog(v,catalog[0]);}}catch(e){notice('3D initialization failed: '+e.message);document.querySelectorAll('main button, main input, main select, main textarea').forEach(el=>el.disabled=true);}
+try{const response=await fetch('./specimens.json');if(!response.ok)throw Error(`Catalog unavailable (${response.status}). Open a local GLB to continue.`);const data=await response.json();catalog=Array.isArray(data.specimens)?data.specimens:[];defaultSpecimen=data.defaultSpecimen;if(catalog.some(s=>typeof s.id!=='string'||typeof s.file!=='string'||typeof s.title!=='string'))throw Error('Invalid specimen catalog.');}catch(e){notice(e.message);catalog=[];}
+try{const v=makeView(0);setActive(0);toggleComparison(false);applyLight();const entry=catalog.find(s=>s.id===defaultSpecimen)||catalog[0];if(entry){v.select.value=entry.id;await loadCatalog(v,entry);}}catch(e){notice('3D initialization failed: '+e.message);document.querySelectorAll('main button, main input, main select, main textarea').forEach(el=>el.disabled=true);}
 }
 mountGestures({
  host:document.querySelector('.lighting'),
