@@ -3,25 +3,26 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {inspectGLB} from './data.js';
 const vec=a=>new T.Vector3(...a);
-// Procedural, grayscale studio matcap; no network texture or specimen color needed.
-function makeMatcap(){
- const size=256, data=new Uint8Array(size*size*4);
- const light=new T.Vector3(-.55,.68,.52).normalize(), fill=new T.Vector3(.72,-.3,.6).normalize();
- for(let j=0;j<size;j++)for(let i=0;i<size;i++){
-  let x=2*(i+.5)/size-1,y=2*(j+.5)/size-1;
-  const r=Math.hypot(x,y);if(r>1){x/=r;y/=r;}
-  const z=Math.sqrt(Math.max(0,1-x*x-y*y));
-  const key=Math.max(0,x*light.x+y*light.y+z*light.z), bounce=Math.max(0,x*fill.x+y*fill.y+z*fill.z);
-  const spec=Math.pow(Math.max(0,x*(-.29)+y*.36+z*.886),24);
-  const v=Math.round(Math.min(248,68+145*key+35*bounce+24*spec+13*Math.pow(1-z,2)));
-  const k=4*(j*size+i);data[k]=data[k+1]=data[k+2]=v;data[k+3]=255;
- }
- const tex=new T.DataTexture(data,size,size,T.RGBAFormat);tex.colorSpace=T.SRGBColorSpace;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearFilter;tex.needsUpdate=true;return tex;
+// Each texel represents a surface orientation. The lookup contains no specimen texture.
+function makeSculptingMatcap(onLoad) {
+ const url = new URL('./sculpting-matcap.png', import.meta.url);
+ const texture = new T.TextureLoader().load(url.href, onLoad);
+ texture.colorSpace = T.SRGBColorSpace;
+
+ const material = new T.MeshMatcapMaterial({ matcap: texture, side: T.DoubleSide });
+ material.onBeforeCompile = shader => {
+  // Orthographic camera rays are parallel, including at the edges of the viewport.
+  shader.fragmentShader = shader.fragmentShader.replace(
+   'vec3 viewDir = normalize( vViewPosition );',
+   'vec3 viewDir = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);'
+  );
+ };
+ return material;
 }
 function disposeTree(root){const geometries=new Set(),materials=new Set(),textures=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [o.material].flat().filter(Boolean)){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>{t.dispose();t.source?.data?.close?.();});}
 export class SpecimenView{
  constructor(host,index,events){
-  this.host=host;this.index=index;this.events=events;this.token=0;this.speed=8;this.spinning=false;this.radius=1;this.tool='navigate';this.visible=true;this.materials=new Map();this.matcap=makeMatcap();this.dirty=true;
+  this.host=host;this.index=index;this.events=events;this.token=0;this.speed=8;this.spinning=false;this.radius=1;this.tool='navigate';this.visible=true;this.materials=new Map();this.sculptingMaterial=makeSculptingMatcap(()=>{this.dirty=true;});this.dirty=true;
   this.canvas=document.createElement('canvas');this.canvas.tabIndex=0;this.canvas.setAttribute('aria-label',`3D specimen ${index?'B':'A'}. Drag to orbit, use view buttons for orientation.`);host.prepend(this.canvas);
   this.renderer=new T.WebGLRenderer({canvas:this.canvas,antialias:true,alpha:true,powerPreference:'low-power'});this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.setClearColor(0x000000,0);
   this.scene=new T.Scene();this.camera=new T.OrthographicCamera(-1,1,1,-1,.01,100);this.camera.position.set(0,0,4);
@@ -41,8 +42,22 @@ export class SpecimenView{
   this.meshes=[];root.traverse(o=>{if(o.isMesh){this.meshes.push(o);this.materials.set(o,o.material);}});this.overlay=new T.Group();this.space.add(this.overlay);this.reset();this.say('');this.meta.textContent='ORTHOGRAPHIC / ORIGINAL GEOMETRY';this.resize();return true;
  }
  clear(){if(this.pivot){this.restoreMaterials();disposeTree(this.pivot);this.scene.remove(this.pivot);}this.pivot=null;this.root=null;this.materials.clear();this.labels.replaceChildren();}
- restoreMaterials(){for(const [mesh,original]of this.materials){if(mesh.material!==original){for(const m of [mesh.material].flat())m.dispose();mesh.material=original;}}}
- surface(mode){if(!this.root)return;this.restoreMaterials();for(const [mesh,original]of this.materials){if(mode==='original')continue;mesh.material=mode==='normals'?new T.MeshNormalMaterial({side:T.DoubleSide}):mode==='silhouette'?new T.MeshBasicMaterial({color:0x080c10,side:T.DoubleSide}):mode==='wire'?new T.MeshBasicMaterial({color:0xbad4e6,wireframe:true}):new T.MeshMatcapMaterial({matcap:this.matcap,side:T.DoubleSide});}this.host.style.background=mode==='silhouette'?'#c4cdd2':'';this.dirty=true;}
+ restoreMaterials(){for(const [mesh,original]of this.materials){if(mesh.material!==original){for(const m of [mesh.material].flat())if(m!==this.sculptingMaterial)m.dispose();mesh.material=original;}}}
+ surface(mode) {
+  if (!this.root) return;
+  this.restoreMaterials();
+  for (const mesh of this.materials.keys()) {
+   switch (mode) {
+    case 'clay': mesh.material = this.sculptingMaterial; break;
+    case 'normals': mesh.material = new T.MeshNormalMaterial({ side: T.DoubleSide }); break;
+    case 'silhouette': mesh.material = new T.MeshBasicMaterial({ color: 0x080c10, side: T.DoubleSide }); break;
+    case 'wire': mesh.material = new T.MeshBasicMaterial({ color: 0xbad4e6, wireframe: true }); break;
+   }
+  }
+  const backgrounds = { clay: '#18181c', silhouette: '#c4cdd2' };
+  this.host.style.background = backgrounds[mode] || '';
+  this.dirty = true;
+ }
  light(s){const a=T.MathUtils.degToRad(s.azimuth),e=T.MathUtils.degToRad(s.elevation);this.key.position.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));this.fill.position.set(-Math.sin(a)*Math.cos(e),Math.sin(e),-Math.cos(a)*Math.cos(e));this.key.intensity=s.strength;this.ambient.intensity=s.ambient;this.fill.intensity=s.opposing;this.dirty=true;}
  reset(){if(this.pivot)this.pivot.rotation.set(0,0,0);this.spinning=false;this.orient('front');}
  orient(name){const dirs={front:[0,0,1],back:[0,0,-1],left:[-1,0,0],right:[1,0,0],top:[0,1,0],bottom:[0,-1,0],oblique:[1,.65,1]};const d=vec(dirs[name]||dirs.front).normalize();this.camera.up.set(0,1,0);this.camera.position.copy(d.multiplyScalar(this.radius*4));this.camera.near=Math.max(this.radius/10000,1e-8);this.camera.far=this.radius*100;this.camera.zoom=1;this.orbit.target.set(0,0,0);this.camera.updateProjectionMatrix();this.orbit.update();this.dirty=true;}
@@ -57,5 +72,5 @@ export class SpecimenView{
   for(const item of this.labelNodes||[]){const world=this.space.localToWorld(item.position.clone()),p=world.clone().project(this.camera);this.ray.setFromCamera(new T.Vector2(p.x,p.y),this.camera);const hit=this.ray.intersectObject(this.root,true)[0];const visible=Math.abs(p.x)<=1&&Math.abs(p.y)<=1&&Math.abs(p.z)<=1&&(!hit||hit.point.distanceTo(world)<this.radius*.012);item.el.hidden=!visible;item.el.style.left=`${(p.x*.5+.5)*100}%`;item.el.style.top=`${(-p.y*.5+.5)*100}%`;}
  this.dirty=false;
  }
- dispose(){this.token++;this.clear();this.resizeObserver.disconnect();this.orbit.dispose();this.matcap.dispose();this.renderer.dispose();}
+ dispose(){this.token++;this.clear();this.resizeObserver.disconnect();this.orbit.dispose();this.sculptingMaterial.matcap.dispose();this.sculptingMaterial.dispose();this.renderer.dispose();}
 }
