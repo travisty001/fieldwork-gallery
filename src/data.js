@@ -1,3 +1,4 @@
+import {validatePoses} from './poses.js';
 export const schema='fieldwork.record.v1';
 export function inspectGLB(buffer){
  const d=new DataView(buffer);if(buffer.byteLength<20||d.getUint32(0,true)!==0x46546c67||d.getUint32(4,true)!==2)throw Error('Expected a valid GLB 2.0 file. OBJ and glTF sidecar files are not supported.');
@@ -18,7 +19,7 @@ export function validateRecord(r,fingerprint){
  if(!Array.isArray(r.measurements)||r.measurements.length>1000||!r.measurements.every(m=>point(m.a)&&point(m.b)))throw Error('Invalid measurement data.');
  if(!r.metadata||typeof r.metadata!=='object'||Array.isArray(r.metadata)||Object.values(r.metadata).some(v=>typeof v!=='string'||v.length>20000))throw Error('Invalid metadata.');
  if(r.mmPerUnit!==null&&(!Number.isFinite(r.mmPerUnit)||r.mmPerUnit<=0||typeof r.scaleSource!=='string'||!r.scaleSource.trim()))throw Error('Physical calibration requires a positive factor and source.');
- return {schema,fingerprint,markers:r.markers.map(m=>({id:crypto.randomUUID(),position:m.position,label:m.label,note:m.note})),measurements:r.measurements.map(m=>({id:crypto.randomUUID(),a:m.a,b:m.b})),metadata:r.metadata,mmPerUnit:r.mmPerUnit,scaleSource:typeof r.scaleSource==='string'?r.scaleSource:''};
+ return {schema,fingerprint,poses:validatePoses(r.poses),markers:r.markers.map(m=>({id:crypto.randomUUID(),position:m.position,label:m.label,note:m.note})),measurements:r.measurements.map(m=>({id:crypto.randomUUID(),a:m.a,b:m.b})),metadata:r.metadata,mmPerUnit:r.mmPerUnit,scaleSource:typeof r.scaleSource==='string'?r.scaleSource:''};
 }
 export function safeAsset(path){if(typeof path!=='string'||!path||path.startsWith('/')||path.split('/').includes('..'))throw Error('Catalog assets must use relative paths.');const u=new URL(path,document.baseURI);if(u.origin!==location.origin)throw Error('Catalog assets must be hosted with this gallery.');return u.href;}
 // HTTPS model storage is supported independently of local supporting-image paths.

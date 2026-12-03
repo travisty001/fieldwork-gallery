@@ -12,3 +12,8 @@ test('model URLs accept HTTPS storage and local catalog paths',()=>{
  assert.equal(modelAsset('https://pub-example.r2.dev/models/test.glb',base),'https://pub-example.r2.dev/models/test.glb');
  for(const path of ['http://example.com/a.glb','javascript:alert(1)','//example.com/a.glb','../a.glb','https://u:p@example.com/a.glb','https://example.com/a.glb#x'])assert.throws(()=>modelAsset(path,base));
 });
+test('Portable specimen poses survive record import',()=>{
+ const poses={front:[0,0,1,0],right:[0,1,0,0]};
+ assert.deepEqual(validateRecord({...record,poses},'abc').poses,poses);
+ assert.throws(()=>validateRecord({...record,poses:{back:[1,2,3]}},'abc'));
+});

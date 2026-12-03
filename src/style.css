@@ -4,3 +4,10 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .gesture-panel{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}.gesture-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.gesture-head button{font-size:12px}.gesture-details{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}.gesture-details video{width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border:1px solid var(--line);border-radius:4px;background:#14191d}.gesture-details p{margin:0 0 7px}.gesture-sensitivity{display:block;font-size:11px;color:var(--muted)}.gesture-sensitivity input{width:100%;accent-color:var(--accent)}.gesture-message{overflow-wrap:anywhere}
+
+.pose-tools:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 0}
+.pose-tools small{flex-basis:100%;line-height:1.45;color:#dde5ea}
+.pose-tools .assign,.orientation button:last-child{color:#ffda96;border-color:#a18b63;white-space:nowrap}
+.view-controls .orientation{flex-wrap:wrap}
+.view-controls .orientation button{flex:1 0 auto}
+.pose-tools select{width:auto;max-width:110px}
