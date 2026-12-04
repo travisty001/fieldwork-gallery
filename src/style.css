@@ -73,3 +73,28 @@ footer { padding-block:16px }
   .rotation input { margin-inline:0 }
   .rotation button { padding-inline:4px }
 }
+
+/* Each main category is a named details with a summary and a sheet. */
+#workbench { padding-bottom:calc(var(--dock-height,50px) + 14px + env(safe-area-inset-bottom)) }
+#dock {
+ position:fixed; z-index:20; bottom:calc(7px + env(safe-area-inset-bottom));
+ inset-inline:8px; margin:auto; max-width:720px; display:flex; flex-wrap:wrap;
+ background:#202529; border:1px solid #42494e; border-radius:14px;
+ box-shadow:0 4px 18px #0006; padding:3px;
+}
+#dock>details { flex:1 1 auto; min-width:0; padding:0; border:0; margin:0 }
+#dock summary { display:grid; place-items:center; text-align:center; min-height:44px;
+ padding:5px 6px; font-size:clamp(12px,3.4vw,14px); border-radius:10px; color:#d5dce0 }
+#dock summary::-webkit-details-marker { display:none }
+#dock details[open]>summary { background:#39454e; color:white }
+#dock .sheet {
+ position:absolute; inset-inline:0; bottom:calc(100% + 6px);
+ max-height:min(60dvh,calc(100dvh - var(--dock-height,50px) - 30px - env(safe-area-inset-bottom)));
+ overflow:auto; overscroll-behavior:contain; background:#1c2226; padding:14px;
+ border:1px solid #42494e; border-radius:14px; box-shadow:0 6px 20px #0006;
+}
+#dock .orientation { display:flex; flex-wrap:wrap; gap:6px }
+#dock .light-settings { grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr)) }
+#dock .note-grid { grid-template-columns:1fr }
+#dock .plate-controls[hidden] { display:none }
+@media(max-width:360px){ #dock summary { font-size:11px; padding-inline:3px } }

@@ -11,16 +11,19 @@ const fieldNames={description:'Description',provenance:'Provenance / locality',a
 function notice(s){$('notice').textContent=s;}
 function current(){return views[active];}
 function persist(v){if(!v.record)return;records.set(v.fingerprint,v.record);try{localStorage.setItem('fieldwork:'+v.fingerprint,JSON.stringify(v.record));}catch{notice('Browser storage is unavailable or full. Export your JSON to preserve these notes.');}for(const other of views)if(other!==v&&other.fingerprint===v.fingerprint){other.record=v.record;other.setRecord(v.record);}}
-function setActive(i){if(active!==i)pending=null;active=i;$('active').value=String(i);views.forEach((v,j)=>v.element.classList.toggle('active',i===j));renderRecord();}
+function setActive(i){if(active!==i)pending=null;active=i;for(const v of views)v.plates.hidden=v.index!==i;$('active').value=String(i);views.forEach((v,j)=>v.element.classList.toggle('active',i===j));renderRecord();}
 function applyLight(){for(const v of views){v.light(state);v.surface(preset==='silhouette'?'silhouette':$('surface').value);}for(const [k]of Object.entries(state)){const slider=$('light-'+k);if(slider){slider.value=state[k];$('value-'+k).value=state[k]+(['azimuth','elevation'].includes(k)?'°':'');}}$('light-direction').style.transform=`rotate(${state.azimuth-45}deg)`;document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===preset)));}
 for(const [name,values]of Object.entries(presets)){const b=document.createElement('button');b.textContent={studio:'Studio',raking:'Raking',cross:'Cross-light',silhouette:'Silhouette',flat:'Flat'}[name];b.dataset.preset=name;b.onclick=()=>{preset=name;Object.keys(state).forEach((k,i)=>state[k]=values[i]);applyLight();};$('presets').append(b);}
 for(const [key,title,max,step]of [['azimuth','Azimuth',360,1],['elevation','Elevation',90,1],['strength','Key strength',6,.05],['ambient','Ambient fill',3,.05],['opposing','Opposing light',6,.05]]){const label=document.createElement('label');label.className='slider';label.innerHTML=`${title}<output id="value-${key}"></output><input id="light-${key}" aria-label="${title}" type="range" min="0" max="${max}" step="${step}">`;label.querySelector('input').oninput=e=>{state[key]=Number(e.target.value);preset='custom';applyLight();};$('light-sliders').append(label);}
 $('surface').onchange=()=>{if(preset==='silhouette')preset='custom';applyLight();};
 function cameraChanged(v){if(syncing||!comparing||!$('linked').checked)return;syncing=true;for(const other of views)if(other!==v)other.copyView(v);syncing=false;}
-function makeView(index){const section=document.createElement('section');section.className='view';section.innerHTML=`<div class="view-header"><span class="view-label">${index?'B':'A'}</span><select aria-label="Specimen ${index?'B':'A'}"></select><label class="button">Open GLB<input class="local-file" type="file" accept=".glb" hidden></label></div><div class="viewport"><div class="view-status" role="status">Choose a specimen or open a local GLB.</div><div class="labels"></div><div class="view-meta">PERSPECTIVE</div><div class="axis-hint">Y ↑ / +Z FRONT</div></div><div class="view-controls"><details><summary>Views</summary><div class="orientation"></div></details><div class="rotation"><button class="spin" aria-pressed="false">▶ Rotate</button><label>Speed <output class="speed-value">8°/s</output><input class="speed" aria-label="Rotation speed" type="range" min="1" max="30" value="8"></label><button class="reverse" aria-label="Reverse rotation direction">↻ CW</button><button class="reset">Reset</button></div></div>`;$('views').append(section);
+function makeView(index){const section=document.createElement('section');section.className='view';section.innerHTML=`<div class="view-header"><span class="view-label">${index?'B':'A'}</span><select aria-label="Specimen ${index?'B':'A'}"></select><label class="button">Open GLB<input class="local-file" type="file" accept=".glb" hidden></label></div><div class="viewport"><div class="view-status" role="status">Choose a specimen or open a local GLB.</div><div class="labels"></div><div class="view-meta">PERSPECTIVE</div><div class="axis-hint">Y ↑ / +Z FRONT</div></div><div class="view-controls"><div class="plate-controls"><div class="orientation"></div></div><div class="rotation"><button class="spin" aria-pressed="false">▶ Rotate</button><label>Speed <output class="speed-value">8°/s</output><input class="speed" aria-label="Rotation speed" type="range" min="1" max="30" value="8"></label><button class="reverse" aria-label="Reverse rotation direction">↻ CW</button><button class="reset">Reset</button></div></div>`;$('views').append(section);
  let v;try{v=new SpecimenView(section.querySelector('.viewport'),index,{camera:cameraChanged,active:i=>{if(active!==i)setActive(i);},pick:surfacePick,edit:openMarker});}catch(e){section.querySelector('.view-status').textContent='WebGL 2 could not start. Enable hardware acceleration or try a compatible browser.';notice(e.message);throw e;}v.element=section;v.select=section.querySelector('select');v.select.add(new Option('Choose specimen…',''));for(const s of catalog)v.select.add(new Option(`${s.id} · ${s.title}`,s.id));
  v.select.onchange=()=>{const s=catalog.find(s=>s.id===v.select.value);if(s)loadCatalog(v,s);};section.querySelector('.local-file').onchange=async e=>{const file=e.target.files[0];if(file){if(!/\.glb$/i.test(file.name)){v.say('Unsupported format. Choose a self-contained .glb file.',true);return;}try{await loadBuffer(v,await file.arrayBuffer(),{id:file.name,title:file.name,description:'Local scan. This file has not been uploaded.',uncertainty:'Identification not established.'});v.select.value='';}catch(err){v.say(err.message,true);}e.target.value='';}};
  installPlates(v,()=>setActive(index),()=>comparing&&$('linked').checked?views.filter(o=>o.root):[v],persist,updateRotation,notice);
+ v.plates=section.querySelector('.plate-controls');
+ v.plates.hidden=index!==active;
+ $('poses').append(v.plates);
  section.querySelector('.spin').onclick=()=>{setActive(index);if(!v.root)return;if(tool!=='navigate')setTool('navigate');v.spinning=!v.spinning;if(comparing&&$('linked').checked)for(const o of views){o.spinning=v.spinning;o.speed=v.speed;}updateRotation();};
  section.querySelector('.speed').oninput=e=>{v.speed=Math.sign(v.speed)*Number(e.target.value);if(comparing&&$('linked').checked)views.forEach(o=>o.speed=v.speed);updateRotation();};section.querySelector('.reverse').onclick=()=>{v.speed=-v.speed;if(comparing&&$('linked').checked)views.forEach(o=>o.speed=v.speed);updateRotation();};
  section.querySelector('.reset').onclick=()=>{setActive(index);v.reset();if(comparing&&$('linked').checked)for(const o of views){o.reset();o.copyView(v);}updateRotation();};views.push(v);v.setTool(tool);v.light(state);return v;
@@ -74,6 +77,14 @@ mountGestures({
   }
   for(const o of targets)o.dirty=true;
   updateRotation();
+ }
+});
+const dock=$('dock');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px')).observe(dock);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('marker-dialog').open){
+  const panel=dock.querySelector(':scope > details[open]');
+  if(panel){panel.open=false;panel.querySelector('summary').focus();}
  }
 });
 init();
