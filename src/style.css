@@ -11,3 +11,65 @@
 .view-controls .orientation{flex-wrap:wrap}
 .view-controls .orientation button{flex:1 0 auto}
 .pose-tools select{width:auto;max-width:110px}
+
+/* The specimen occupies the full bench until an instrument is requested. */
+:root { background:#191b1d; --line:#34383b; --panel:#202326; color-scheme:dark }
+main { max-width:none; padding:0 }
+#workbench { display:block; border:0; border-radius:0; background:#191b1d }
+.bench-toolbar,.view-header,.view-controls { padding:5px clamp(10px,1.5vw,26px); background:#202326 }
+.bench-toolbar { margin:0; border-bottom:1px solid var(--line); gap:14px }
+.brand { font-size:13px; letter-spacing:2px; gap:6px }
+.brand-mark { font-size:23px; width:30px }
+.bench-toolbar button,.view-header .button,.rotation button { font-size:13px; padding:7px 11px }
+.bench-toolbar button:not([aria-pressed=true]),.view-header .button,.rotation button:not([aria-pressed=true]) { background:transparent; border-color:transparent }
+.bench-toolbar button:hover,.view-header .button:hover,.rotation button:hover { border-color:#687178 }
+.bench-toolbar:has(#single[aria-pressed=true]) .check,.views:not(.compare) .view-label,.view-meta,.axis-hint { display:none }
+.view { border:0 }
+.views.compare .view+.view { border-left:1px solid var(--line) }
+.viewport,#workbench:fullscreen .viewport { height:calc(100dvh - 214px); background:#191b1d }
+.rotation { margin:0; justify-content:center; gap:8px }
+.rotation label { max-width:220px }
+summary { cursor:pointer; font-size:14px; font-weight:500; padding:14px 0 }
+summary::marker { color:var(--muted) }
+summary:focus-visible { outline:2px solid var(--blue); outline-offset:-2px }
+.light-panel,.notebook,footer { border-top:1px solid var(--line); margin:0; padding:0 clamp(12px,2vw,36px) }
+.light-settings { display:grid; grid-template-columns:minmax(260px,1fr) 1.3fr 1fr; gap:3vw; padding:8px 0 18px }
+.lighting { background:none; padding:0; border:0 }
+.light-settings .slider { margin:0 0 10px }
+.light-settings .light-readout { border:0; padding-top:0 }
+footer { padding-block:16px }
+@media (min-width:701px) {
+  .views.compare { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .views.compare .viewport { height:calc(100dvh - 214px) }
+}
+@media (max-width:900px) {
+  .light-settings { grid-template-columns:1fr 1fr }
+  .light-settings>div:last-child { grid-column:1/-1 }
+  .bench-toolbar { gap:6px }
+  .bench-toolbar button { font-size:12px; padding-inline:8px }
+}
+@media (max-width:700px) {
+  .brand>span:last-child { display:none }
+  .segmented button { white-space:nowrap; padding-inline:4px }
+  .bench-toolbar>#fullscreen { padding:6px; min-width:40px }
+  .light-settings { display:block }
+  .lighting .presets { grid-template-columns:repeat(auto-fit,minmax(66px,1fr)) }
+  .views.compare .view+.view { border-left:0; border-top:1px solid var(--line) }
+  .rotation { gap:4px }
+  .rotation button { padding-inline:6px }
+  .rotation label { min-width:78px }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .viewport,#workbench:fullscreen .viewport,.views.compare .viewport { min-height:0; height:72dvh }
+}
+.view-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.view-controls details[open] { flex-basis:100% }
+.view-controls details[open] .orientation { margin-bottom:8px }
+.view-controls .rotation { flex:1; min-width:0 }
+@media (max-width:480px) {
+  .view-controls { gap:4px; padding-inline:6px }
+  .view-controls summary,.rotation button { font-size:12px }
+  .rotation label { min-width:58px }
+  .rotation input { margin-inline:0 }
+  .rotation button { padding-inline:4px }
+}
