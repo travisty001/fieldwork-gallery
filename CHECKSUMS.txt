@@ -1,3 +1,2 @@
-23084536d965e2069bcf7e3d435a8f8ab2b3669c06a4ac31633ab09653d0fcd7  original/models/td-001.glb
-23084536d965e2069bcf7e3d435a8f8ab2b3669c06a4ac31633ab09653d0fcd7  fieldwork/public/models/td-001.glb
-23084536d965e2069bcf7e3d435a8f8ab2b3669c06a4ac31633ab09653d0fcd7  fieldwork/dist/models/td-001.glb
+23084536d965e2069bcf7e3d435a8f8ab2b3669c06a4ac31633ab09653d0fcd7  https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/td-001.glb
+45fe58deb68ab30b17fdd0dd0de3502a68ea09bcd51ce3fa6b0062c9201b1446  https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bestscanembedded.glb

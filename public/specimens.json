@@ -1,6 +1,15 @@
 {
   "specimens": [
     {
+      "id": "TD-004",
+      "title": "300head2",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/300head2.glb",
+      "description": "Research surface scan, cleaned and texture-rebaked.",
+      "scan": "Photographic texture-only graft; original geometry and normal maps retained according to GLB metadata.",
+      "uncertainty": "Identification not established; reconstructed texture patch is not independent surface evidence.",
+      "images": []
+    },
+    {
       "id": "TD-001",
       "title": "Specimen TD-001",
       "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/td-001.glb",
@@ -14,37 +23,9 @@
       "images": []
     },
     {
-      "id": "REF-001",
-      "title": "Reference specimen",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/final.glb",
-      "description": "Previously published reference scan.",
-      "uncertainty": "Identification not established.",
-      "images": []
-    },
-    {
-      "id": "TD-002",
-      "title": "Belle of the Ball",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/belleoftheball.glb",
-      "description": "Original research surface scan.",
-      "uncertainty": "Identification not established.",
-      "images": [],
-      "scan": "Original full-resolution 8192-pixel textures and geometry retained."
-    },
-    {
-      "id": "TD-003",
-      "title": "model.glb",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/model.glb",
-      "description": "Original research surface scan.",
-      "uncertainty": "Identification not established.",
-      "images": []
-    },
-    {
-      "id": "TD-004",
-      "title": "300head2",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/300head2.glb",
-      "description": "Research surface scan, cleaned and texture-rebaked.",
-      "scan": "Photographic texture-only graft; original geometry and normal maps retained according to GLB metadata.",
-      "uncertainty": "Identification not established; reconstructed texture patch is not independent surface evidence.",
+      "id": "TD-005",
+      "title": "Bestscanembedded",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bestscanembedded.glb",
       "images": []
     }
   ],

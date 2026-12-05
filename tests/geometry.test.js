@@ -1,7 +1,7 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import test from 'node:test';import assert from 'node:assert/strict';import {scan} from './scan.js';import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 // Geometry-only test: skip image decoding. No assertion about GPU appearance is made.
 globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
-const bytes=fs.readFileSync(new URL('../public/models/td-001.glb',import.meta.url));
+const bytes=scan;
 const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
 const root=gltf.scene;root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root,true),center=box.getCenter(new T.Vector3());const pivot=new T.Group(),space=new T.Group();space.position.copy(center).negate();space.add(root);pivot.add(space);
 test('actual GLB parses into textured meshes',()=>{let count=0;root.traverse(o=>{if(o.isMesh){count++;assert.ok(o.geometry.attributes.position.count>0);assert.ok(o.material.map);}});assert.ok(count>0);});
