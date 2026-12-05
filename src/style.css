@@ -121,3 +121,14 @@ footer { padding-block:16px }
  .record-tools { position:static }
  .notebook .sheet { scroll-padding-top:0 }
 }
+#dock .light-settings{display:block}
+#presets{display:flex;gap:6px;flex-wrap:wrap}
+#dock .sheet details>summary{display:block;text-align:left;padding:10px}
+#dock .sheet details>summary::before{content:'+ '}
+#dock .sheet details[open]>summary::before{content:'− '}
+#tool-status:not([hidden]){position:absolute;bottom:100%;left:0;background:#202529;padding:5px;white-space:nowrap}
+.labels .point-label{border-radius:4px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
+.labels .dimension{pointer-events:none;background:#cde8ff;min-height:0}
+.chord{position:absolute;height:2px;background:#cde8ff;transform-origin:left center;box-shadow:0 0 2px black}
+.chord:before,.chord:after{content:'';position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:white;border:1px solid #142032}
+.chord:before{left:-4px}.chord:after{right:-4px}

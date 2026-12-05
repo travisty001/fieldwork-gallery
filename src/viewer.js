@@ -1,3 +1,4 @@
+import {safeDistance,fit} from './fit.js';
 import {pose} from './poses.js';
 import * as T from 'three';
 import {createMeshViewer, inspectionMaterial, fitDistance} from './hom2.js';
@@ -41,7 +42,7 @@ export class SpecimenView{
   if(!w||!h)return;
   this.renderer.setSize(w,h,false);
   const c=this.camera, t=this.orbit.target;
-  const ratio=fitDistance(this.radius,w/h)/fitDistance(this.radius,c.aspect);
+  const ratio=this.root&&c.aspect!==w/h?safeDistance(this,w/h)/safeDistance(this):fitDistance(this.radius,w/h)/fitDistance(this.radius,c.aspect);
   c.position.sub(t).multiplyScalar(ratio).add(t);
   c.aspect=w/h;c.updateProjectionMatrix();this.dirty=true;
  }
@@ -74,17 +75,50 @@ export class SpecimenView{
  }
  light(s){this.configure(this.radius,s);this.dirty=true;}
  reset(){if(this.pivot)this.pivot.rotation.set(0,0,0);this.spinning=false;this.orient('front');}
- orient(name){if(this.pivot)this.pivot.quaternion.copy(pose(this.record?.poses,name));const d=vec([0,0,1]);this.refreshPoses?.(name);this.camera.up.set(0,1,0);this.camera.position.copy(d.multiplyScalar(fitDistance(this.radius,this.camera.aspect||1)));this.camera.near=Math.max(this.radius/10000,1e-8);this.camera.far=this.radius*100;this.camera.zoom=1;this.orbit.target.set(0,0,0);this.camera.updateProjectionMatrix();this.orbit.minDistance=this.radius*.01;this.orbit.maxDistance=this.radius*50;this.orbit.update();this.dirty=true;}
+ orient(name){if(this.pivot)this.pivot.quaternion.copy(pose(this.record?.poses,name));const d=vec([0,0,1]);this.refreshPoses?.(name);this.camera.up.set(0,1,0);this.camera.position.copy(d.multiplyScalar(fitDistance(this.radius,this.camera.aspect||1)));this.camera.near=Math.max(this.radius/10000,1e-8);this.camera.far=this.radius*100;this.camera.zoom=1;this.orbit.target.set(0,0,0);this.camera.updateProjectionMatrix();this.orbit.minDistance=this.radius*.01;this.orbit.maxDistance=this.radius*50;this.orbit.update();if(this.root)fit(this);this.dirty=true;}
  copyView(from){if(!from.root||!this.root)return;this.syncing=true;this.orbit.minDistance=this.radius*.01;this.orbit.maxDistance=this.radius*50;const ratio=this.radius/from.radius;this.camera.position.copy(from.camera.position).multiplyScalar(ratio);this.camera.up.copy(from.camera.up);this.orbit.target.copy(from.orbit.target).multiplyScalar(ratio);this.camera.zoom=from.camera.zoom;this.camera.updateProjectionMatrix();this.orbit.update();this.syncing=false;this.dirty=true;}
  setTool(tool){this.tool=tool;this.orbit.enabled=tool==='navigate';this.canvas.style.cursor=tool==='navigate'?'grab':'crosshair';}
  setRecord(record){this.record=record;this.refreshPoses?.();this.rebuildOverlays();}
- rebuildOverlays(){if(!this.root)return;disposeTree(this.overlay);this.overlay.clear();this.labels.replaceChildren();this.labelNodes=[];for(const [i,m]of this.record.markers.entries()){const el=document.createElement('button');el.className='point-label';el.textContent=String(i+1);el.title=m.label;el.setAttribute('aria-label',`Edit marker ${i+1}: ${m.label}`);el.onclick=()=>this.events.edit(this,m);this.labels.append(el);this.labelNodes.push({el,position:vec(m.position)});}
-  for(const m of this.record.measurements){const g=new T.BufferGeometry().setFromPoints([vec(m.a),vec(m.b)]);this.overlay.add(new T.Line(g,new T.LineBasicMaterial({color:0xa6c9f5,depthTest:false,transparent:true,opacity:.9})));for(const p of [m.a,m.b]){const dot=new T.Mesh(new T.SphereGeometry(this.radius*.008,8,6),new T.MeshBasicMaterial({color:0xa6c9f5,depthTest:false}));dot.position.copy(vec(p));dot.renderOrder=10;this.overlay.add(dot);}}
+ rebuildOverlays(){if(!this.root)return;disposeTree(this.overlay);this.overlay.clear();this.labels.replaceChildren();this.labelNodes=[];for(const [i,m]of this.record.markers.entries()){const el=document.createElement('button');el.className='point-label';el.textContent=(i+1)+' · '+m.label;el.title=m.label;el.setAttribute('aria-label',`Edit marker ${i+1}: ${m.label}`);el.onclick=()=>this.events.edit(this,m);this.labels.append(el);this.labelNodes.push({el,marker:m,position:vec(m.position)});}
+  for(const [i,m] of this.record.measurements.entries()){
+    const el=document.createElement('span');
+    el.className='point-label dimension';
+    el.textContent='D'+(i+1)+' · '+formatLength(m,this.record);
+    const line=document.createElement('span');
+    line.className='chord';
+    this.labels.append(line,el);
+    this.labelNodes.push({el,line,position:vec(m.a),end:vec(m.b)});
+  }
  this.dirty=true;
  }
  draw(dt){if(!this.visible)return;if(this.pivot&&this.spinning){this.pivot.rotateOnWorldAxis(new T.Vector3(0,1,0),T.MathUtils.degToRad(this.speed)*dt);this.dirty=true;}this.orbit.update();if(!this.dirty)return;this.scene.updateMatrixWorld(true);this.renderMesh();
-  for(const item of this.labelNodes||[]){const world=this.space.localToWorld(item.position.clone()),p=world.clone().project(this.camera);this.ray.setFromCamera(new T.Vector2(p.x,p.y),this.camera);const hit=this.ray.intersectObject(this.root,true)[0];const visible=Math.abs(p.x)<=1&&Math.abs(p.y)<=1&&Math.abs(p.z)<=1&&(!hit||hit.point.distanceTo(world)<this.radius*.012);item.el.hidden=!visible;item.el.style.left=`${(p.x*.5+.5)*100}%`;item.el.style.top=`${(-p.y*.5+.5)*100}%`;}
+  const project=point=>{
+    const world=this.space.localToWorld(point.clone()),p=world.clone().project(this.camera);
+    if(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))>1)return null;
+    this.ray.setFromCamera(new T.Vector2(p.x,p.y),this.camera);
+    const hit=this.ray.intersectObject(this.root,true)[0];
+    if(hit&&hit.point.distanceTo(world)>this.radius*.002)return null;
+    return [(p.x+1)*this.host.clientWidth/2,(1-p.y)*this.host.clientHeight/2];
+  };
+  for(const item of this.labelNodes||[]){
+    const {el,line}=item,a=project(item.position),b=line?project(item.end):a;
+    el.hidden=!(a&&b);
+    if(line)line.hidden=el.hidden;
+    if(el.hidden)continue;
+    item.a=a;item.b=b;
+    const dx=b[0]-a[0],dy=b[1]-a[1];
+    if(line)Object.assign(line.style,{left:a[0]+'px',top:a[1]+'px',width:Math.hypot(dx,dy)+'px',transform:'rotate('+Math.atan2(dy,dx)+'rad)'});
+    const half=el.offsetWidth/2;
+    item.x=Math.max(half,Math.min(this.host.clientWidth-half,a[0]+dx/2));
+    item.y=Math.max(15,Math.min(this.host.clientHeight-15,a[1]+dy/2-17));
+    el.style.left=item.x+'px';el.style.top=item.y+'px';
+  }
  this.dirty=false;
  }
  dispose(){this.token++;this.clear();this.resizeObserver.disconnect();this.orbit.dispose();this.sculptingMaterial.matcap.dispose();this.sculptingMaterial.dispose();this.renderer.dispose();}
+}
+
+export function formatLength(m,r){
+ const d=vec(m.a).distanceTo(vec(m.b));
+ return r.mmPerUnit?(d*r.mmPerUnit).toFixed(1)+' mm':d.toPrecision(4)+' model units';
 }
