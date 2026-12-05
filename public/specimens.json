@@ -38,6 +38,16 @@
       "longestAxisIn": 10,
       "maxSpanUnits": 0.29318117525907184,
       "measurements": "Longest axis · 10 in (254 mm)"
+    },
+    {
+      "id": "TD-006",
+      "title": "Turtlemorter",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/turtlemorter.glb",
+      "images": [],
+      "sha256": "a1ac1722a388302f6abf22f24f5126655c374be06864bbd71d611984669c983c",
+      "description": "3D surface scan from the Travis Downing collection.",
+      "scan": "standard-model-refinement · 8K diffuse texture sharpened. Original mesh and normal map retained.",
+      "uncertainty": "Identification and physical scale unverified."
     }
   ],
   "defaultSpecimen": "TD-005"
