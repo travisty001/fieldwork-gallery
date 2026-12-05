@@ -100,3 +100,24 @@ footer { padding-block:16px }
 @media(max-width:360px){ #dock summary { font-size:11px; padding-inline:3px } }
 
 .view-meta.measured{display:block;background:#12181ed9;color:#fff;padding:3px 7px;border-radius:4px;letter-spacing:0;font-size:11px;max-width:calc(100% - 32px)}
+
+#dock .notebook .sheet {
+ max-height:min(36dvh, 340px);
+ padding:0 10px 12px;
+ overflow-wrap:anywhere;
+}
+.record-tools {
+ position:sticky; top:0; z-index:2;
+ display:grid; grid-template-columns:0.9fr 1.25fr 1fr;
+ gap:4px; margin:0 0 8px; padding:6px 0;
+ background:#1c2226; border-bottom:1px solid var(--line);
+}
+.record-tools button { min-width:0; min-height:44px; padding:4px 2px; white-space:normal }
+.notebook .note-grid { margin-top:10px }
+.notebook :is(input,select,textarea,.field) { min-width:0; max-width:100% }
+.notebook .sheet { scroll-padding-top:62px }
+@media(max-height:480px) {
+ #dock .notebook .sheet { max-height:43dvh }
+ .record-tools { position:static }
+ .notebook .sheet { scroll-padding-top:0 }
+}

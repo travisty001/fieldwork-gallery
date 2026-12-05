@@ -50,7 +50,14 @@ function toggleComparison(on){comparing=on;if(on&&!views[1])makeView(1);$('views
 $('single').onclick=()=>toggleComparison(false);$('compare').onclick=()=>toggleComparison(true);$('active').onchange=e=>setActive(Number(e.target.value));$('linked').onchange=()=>{if($('linked').checked){const v=current();cameraChanged(v);for(const o of views)if(o!==v&&o.root&&v.root){o.spinning=v.spinning;o.speed=v.speed;o.dirty=true;}updateRotation();}};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('workbench').requestFullscreen)await $('workbench').requestFullscreen();else throw Error('Fullscreen is unavailable in this browser.');}catch(e){notice(e.message);}};
 function setTool(t){tool=t;pending=null;views.forEach(v=>{v.setTool(t);if(t!=='navigate')v.spinning=false;});updateRotation();for(const [id,name]of [['observe','navigate'],['annotate','annotate'],['measure','measure']])$(id).setAttribute('aria-pressed',String(t===name));$('tool-help').textContent=t==='navigate'?'Drag to orbit · pinch / wheel to zoom · two fingers / right-drag to pan.':t==='annotate'?'Tap a visible surface to place a marker. Rotation pauses during placement.':'Tap two visible surface points. The result is a straight-line distance. Use Navigate to change the view.';}
-$('observe').onclick=()=>setTool('navigate');$('annotate').onclick=()=>setTool('annotate');$('measure').onclick=()=>setTool('measure');
+for(const [id,mode] of [["observe","navigate"],["annotate","annotate"],["measure","measure"]]){
+ $(id).onclick=()=>{
+  setTool(mode);
+  const panel=$(id).closest("details");
+  panel.open=false;
+  panel.querySelector("summary").focus({preventScroll:true});
+ };
+}
 function surfacePick(v,position){if(!v.record)return;if(tool==='annotate')openMarker(v,{position,label:'',note:''});if(tool==='measure'){if(!pending||pending.view!==v){pending={view:v,position};notice('First point selected. Tap the second point on this specimen.');}else{v.record.measurements.push({id:crypto.randomUUID(),a:pending.position,b:position});pending=null;persist(v);v.setRecord(v.record);renderRecord();notice('Straight-line measurement saved.');}}}
 function openMarker(v,m){setActive(v.index);editing={v,m};$('marker-label').value=m.label;$('marker-note').value=m.note;$('dialog-title').textContent=m.id?'Edit marker':'New marker';$('marker-dialog').showModal();$('marker-label').focus();}
 $('marker-dialog').addEventListener('close',()=>{if($('marker-dialog').returnValue!=='save'||!editing)return;const {v,m}=editing;const entry={...m,id:m.id||crypto.randomUUID(),label:$('marker-label').value.trim()||'Unlabelled observation',note:$('marker-note').value.trim()};const index=v.record.markers.findIndex(x=>x.id===entry.id);if(index<0)v.record.markers.push(entry);else v.record.markers[index]=entry;persist(v);v.setRecord(v.record);renderRecord();editing=null;});
