@@ -7,7 +7,11 @@
       "description": "Research surface scan, cleaned and texture-rebaked.",
       "scan": "Photographic texture-only graft; original geometry and normal maps retained according to GLB metadata.",
       "uncertainty": "Identification not established; reconstructed texture patch is not independent surface evidence.",
-      "images": []
+      "images": [],
+      "sha256": "90d904b093a65fde7f0220576dd464607faa991a0161df974f25950ac17e90bb",
+      "longestAxisIn": 10,
+      "maxSpanUnits": 0.014699025563371796,
+      "measurements": "Longest axis · 10 in (254 mm)"
     },
     {
       "id": "TD-001",
@@ -16,17 +20,24 @@
       "description": "3D surface scan from the Travis Downing collection.",
       "provenance": "Kansas collection context; specimen-specific locality not supplied.",
       "acquisition": "Not supplied",
-      "measurements": "Not supplied",
+      "measurements": "Longest axis · 7.25 in (184.15 mm)",
       "scan": "Original embedded textures and geometry retained. Capture settings not supplied.",
       "observations": "Surface appearance reflects the scan and capture conditions.",
       "uncertainty": "Identification and anatomical interpretation are not established by this scan.",
-      "images": []
+      "images": [],
+      "sha256": "23084536d965e2069bcf7e3d435a8f8ab2b3669c06a4ac31633ab09653d0fcd7",
+      "longestAxisIn": 7.25,
+      "maxSpanUnits": 0.35162258589373396
     },
     {
       "id": "TD-005",
       "title": "Bestscanembedded",
       "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bestscanembedded.glb",
-      "images": []
+      "images": [],
+      "sha256": "45fe58deb68ab30b17fdd0dd0de3502a68ea09bcd51ce3fa6b0062c9201b1446",
+      "longestAxisIn": 10,
+      "maxSpanUnits": 0.29318117525907184,
+      "measurements": "Longest axis · 10 in (254 mm)"
     }
   ],
   "defaultSpecimen": "TD-004"
