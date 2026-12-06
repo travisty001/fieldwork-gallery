@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Run standard-model-refinement input.zip output.glb with Python, Pillow and NumPy.
+"""Refine input.zip to output.glb and publish publicly to Cloudflare and FieldWork HOM.
+Use --local-only to skip publication. Requires NumPy, Pillow, Node, curl, Git SSH and Wrangler.
 Supports model.glb with external RGB diffuse and JPEG normal maps.
 Preserves the entire original binary chunk and verifies the output before saving.
 """
@@ -7,7 +8,17 @@ import argparse,zipfile
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('source')
 parser.add_argument('output')
+parser.add_argument("--title",help="Catalog name (defaults to source archive stem)")
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument("--local-only",action="store_true",help="Keep the output private")
+mode.add_argument("--publish-only",action="store_true",help="Retry publication of an existing refined output")
 args=parser.parse_args()
+from pathlib import Path
+title=(args.title or Path(args.source).stem).strip()
+if args.publish_only:
+ from publish_scan import publish
+ publish(args.output,title)
+ raise SystemExit
 archive=zipfile.ZipFile(args.source)
 import numpy as np,glob,json,struct,io
 from PIL import Image,ImageFilter
@@ -47,3 +58,6 @@ r,w=read(out)
 if not (w[:len(m)]==m and r==j and w[r['bufferViews'][-1]['byteOffset']:][:len(x)]==x): raise ValueError('Verification failed')
 with open(args.output,'xb') as dst:dst.write(out)
 print(len(m),len(w),r['accessors'][0]['count'])
+if not args.local_only:
+ from publish_scan import publish
+ publish(args.output,title)
