@@ -74,3 +74,9 @@ Read `docs/ARCHITECTURE.md`, `docs/SOURCE_REVIEW.md`, and `docs/TESTING.md`. Ten
 ## Rights
 
 New application source: MIT (see LICENSE). Three.js: MIT (`licenses/three-MIT.txt`, also shipped in dist). TD-001 and specimen records remain the collection owner's data; this project grants no additional license to redistribute or scientifically identify the scan. Development packages retain their own licenses.
+
+## Section plane and magnetic outline
+
+In **Light & surface**, enable **Section plane** for the active viewport. Select a world axis and move the plane through the scan. The offset is a percentage of the viewing radius. Flip reverses the visible side. Center returns the offset to zero. Clipping hides surface triangles without modifying the file or reconstructing internal anatomy.
+
+In **Specimen record**, choose **Magnetic outline** to freeze the rendered surface. Tap near successive edges and close the outline with three or more anchors. Adjust the snap radius, line width, color or fill. Undo reopens a closed path. Save PNG before leaving the editor. The outline is a 2D image annotation and is separate from 3D measurements.

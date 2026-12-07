@@ -22,7 +22,14 @@
   <summary>Light &amp; surface</summary>
   <div class="sheet light-settings">
     <div id="presets" class="presets"></div>
-    <details id="advanced">
+    <div id="section-tools">
+<label><input type="checkbox" id="cut"> Section plane</label>
+<div id="cut-options" hidden>
+<select aria-label="Section axis" id="cut-axis"><option>X</option><option>Y</option><option>Z</option></select>
+<input aria-label="Section position" id="cut-depth" type="range" min="-100" max="100" value="0">
+<output id="cut-value">0%</output><button id="cut-flip" aria-pressed="false">Flip</button><button id="cut-reset">Center</button>
+</div></div>
+<details id="advanced">
       <summary>Advanced</summary>
       <div class="light-controls">
         <div id="light-sliders"></div>
@@ -53,6 +60,7 @@
       <button id="annotate" aria-pressed="false">Label point</button>
       <button id="measure" aria-pressed="false">Measure</button>
       <button id="plate" title="Save the active view with visible markup">Save plate · PNG</button>
+      <button id="outline">Magnetic outline</button>
     </div>
     <div class="notebook-header">
       <h2 id="record-title">Specimen record</h2>

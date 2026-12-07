@@ -3,6 +3,7 @@ import {formatLength} from './viewer.js';
 import {plate} from './plate.js';
 import {installPlates} from './poses.js';
 import './style.css';
+import {syncSection,installTools} from './inspection.js';
 import {mountGestures} from './gesture.js';
 import {Vector3} from 'three';
 import {SpecimenView} from './viewer.js';
@@ -45,7 +46,7 @@ const fieldNames={description:'Description',provenance:'Provenance / locality',a
 function notice(s){$('notice').textContent=s;}
 function current(){return views[active];}
 function persist(v){if(!v.record)return;records.set(v.fingerprint,v.record);try{localStorage.setItem('fieldwork:'+v.fingerprint,JSON.stringify(v.record));}catch{notice('Browser storage is unavailable or full. Export your JSON to preserve these notes.');}for(const other of views)if(other!==v&&other.fingerprint===v.fingerprint){other.record=v.record;other.setRecord(v.record);}}
-function setActive(i){if(active!==i)pending=null;active=i;for(const v of views)v.plates.hidden=v.index!==i;$('active').value=String(i);views.forEach((v,j)=>v.element.classList.toggle('active',i===j));renderRecord();}
+function setActive(i){syncSection(views[i]);if(active!==i)pending=null;active=i;for(const v of views)v.plates.hidden=v.index!==i;$('active').value=String(i);views.forEach((v,j)=>v.element.classList.toggle('active',i===j));renderRecord();}
 function applyLight(){for(const v of views){v.light(state);v.surface(preset==='silhouette'?'silhouette':$('surface').value);}for(const [k]of Object.entries(state)){const slider=$('light-'+k);if(slider){slider.value=state[k];$('value-'+k).value=state[k]+(['azimuth','elevation'].includes(k)?'°':'');}}$('light-direction').style.transform=`rotate(${state.azimuth-45}deg)`;document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===preset)));}
 for(const [name,values]of Object.entries(presets)){const b=document.createElement('button');b.textContent={neutral:'Examine · balanced light',raking:'Relief · low side light',contrast:'Texture · deep shadows',soft:'Overall form · soft fill',silhouette:'Outline · silhouette'}[name];b.dataset.preset=name;b.onclick=()=>{$('surface').value='original';preset=name;Object.keys(state).forEach((k,i)=>state[k]=values[i]);applyLight();};$('presets').append(b);}
 for(const [key,title,max,step]of [['azimuth','Azimuth',360,1],['elevation','Elevation',90,1],['strength','Key strength',6,.05],['ambient','Ambient fill',3,.05],['opposing','Opposing light',6,.05]]){const label=document.createElement('label');label.className='slider';label.innerHTML=`${title}<output id="value-${key}"></output><input id="light-${key}" aria-label="${title}" type="range" min="0" max="${max}" step="${step}">`;label.querySelector('input').oninput=e=>{state[key]=Number(e.target.value);preset='custom';applyLight();};$('light-sliders').append(label);}
@@ -77,7 +78,7 @@ async function loadBuffer(v,buffer,entry,request){const seq=request??(v.request=
      record.scaleSource='Owner measurement · '+entry.measurements+' · maximum vertex distance';
    }
  }
- records.set(hash,record);v.record=record;v.setRecord(record);pending=null;$('default-status').textContent='';restore(v);if(comparing&&$('linked').checked){const other=views.find(o=>o!==v&&o.root);if(other){v.copyView(other);v.spinning=other.spinning;v.speed=other.speed;}}updateRotation();setActive(v.index);notice(`Opened ${entry.title}. Scale ${record.mmPerUnit?'calibrated':'unknown'}; model coordinates do not imply anatomy.`);
+ records.set(hash,record);v.record=record;v.setRecord(record);if(v===current())syncSection(v);pending=null;$('default-status').textContent='';restore(v);if(comparing&&$('linked').checked){const other=views.find(o=>o!==v&&o.root);if(other){v.copyView(other);v.spinning=other.spinning;v.speed=other.speed;}}updateRotation();setActive(v.index);notice(`Opened ${entry.title}. Scale ${record.mmPerUnit?'calibrated':'unknown'}; model coordinates do not imply anatomy.`);
  }catch(err){if(v.request===seq){v.say(`${err.message}${v.root?' Previous scan remains displayed.':''}`,true);notice('Scan could not be opened. Choose another file or retry the catalog selection.');}}
 }
 async function loadCatalog(v,entry){const seq=v.request=(v.request||0)+1;v.token++;v.abort?.abort();v.abort=new AbortController();v.say('Loading original scan…');try{const r=await fetch(modelAsset(entry.file),{signal:v.abort.signal,credentials:"omit"});if(!r.ok)throw Error(`Download failed (HTTP ${r.status}). Check the catalog model URL and storage access.`);const buffer=await r.arrayBuffer();if(v.request===seq)await loadBuffer(v,buffer,entry,seq);}catch(e){if(v.request===seq&&e.name!=='AbortError')v.say(e.message,true);}}
@@ -119,6 +120,7 @@ $('import').onchange=async e=>{const file=e.target.files[0],v=current();if(!file
 let last=0;function frame(t){requestAnimationFrame(frame);const dt=last?Math.min((t-last)/1000,.1):0;last=t;if(document.hidden)return;views.forEach(v=>v.draw(dt));}requestAnimationFrame(frame);
 async function init(){
 try{const response=await fetch('./specimens.json');if(!response.ok)throw Error(`Catalog unavailable (${response.status}). Open a local GLB to continue.`);const data=await response.json();catalog=Array.isArray(data.specimens)?data.specimens:[];defaultSpecimen=data.defaultSpecimen;if(catalog.some(s=>typeof s.id!=='string'||typeof s.file!=='string'||typeof s.title!=='string'))throw Error('Invalid specimen catalog.');}catch(e){notice(e.message);catalog=[];}
+installTools(current,notice);
 try{const v=makeView(0);setActive(0);toggleComparison(false);applyLight();const entry=catalog.find(s=>s.id===defaultSpecimen)||catalog[0];if(entry){v.select.value=entry.id;await loadCatalog(v,entry);}}catch(e){notice('3D initialization failed: '+e.message);document.querySelectorAll('main button, main input, main select, main textarea').forEach(el=>el.disabled=true);}
 }
 mountGestures({
@@ -140,7 +142,7 @@ mountGestures({
 const dock=$('dock');
 new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px')).observe(dock);
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!$('marker-dialog').open){
+ if(e.key==='Escape'&&!document.getElementById('trace-dialog')&&!$('marker-dialog').open){
   const panel=dock.querySelector(':scope > details[open]');
   if(panel){panel.open=false;panel.querySelector('summary').focus();}
  }

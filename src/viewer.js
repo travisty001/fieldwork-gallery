@@ -32,7 +32,7 @@ export class SpecimenView{
 
   this.ray=new T.Raycaster();this.pointer=new T.Vector2();this.status=host.querySelector('.view-status');this.labels=host.querySelector('.labels');this.meta=host.querySelector('.view-meta');
   this.canvas.addEventListener('pointerdown',e=>{this.down={x:e.clientX,y:e.clientY,id:e.pointerId};this.events.active(this.index);});
-  this.canvas.addEventListener('pointerup',e=>{if(this.down?.id===e.pointerId&&Math.hypot(e.clientX-this.down.x,e.clientY-this.down.y)<6&&this.tool!=='navigate'&&this.root){const rect=this.canvas.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.scene.updateMatrixWorld(true);this.ray.setFromCamera(this.pointer,this.camera);const hit=this.ray.intersectObject(this.root,true)[0];if(hit)this.events.pick(this,this.space.worldToLocal(hit.point.clone()).toArray());}this.down=null;});
+  this.canvas.addEventListener('pointerup',e=>{if(this.down?.id===e.pointerId&&Math.hypot(e.clientX-this.down.x,e.clientY-this.down.y)<6&&this.tool!=='navigate'&&this.root){const rect=this.canvas.getBoundingClientRect();this.pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);this.scene.updateMatrixWorld(true);this.ray.setFromCamera(this.pointer,this.camera);const hit=this.ray.intersectObject(this.root,true).find(h=>!this.section||this.section.distanceToPoint(h.point)>=0);if(hit)this.events.pick(this,this.space.worldToLocal(hit.point.clone()).toArray());}this.down=null;});
   this.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();this.say('Graphics context lost. Reload this page to restore the viewer; export notes first.',true);});
   this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(host);
  }
@@ -58,7 +58,7 @@ export class SpecimenView{
     o.material=Array.isArray(o.material)?o.material.map(lit):lit(o.material);
     this.meshes.push(o);this.materials.set(o,o.material);}});this.overlay=new T.Group();this.space.add(this.overlay);this.reset();this.say('');this.meta.textContent='PERSPECTIVE / ORIGINAL GEOMETRY';this.resize();return true;
  }
- clear(){if(this.pivot){this.restoreMaterials();disposeTree(this.pivot);this.scene.remove(this.pivot);}this.pivot=null;this.root=null;this.materials.clear();this.labels.replaceChildren();}
+ clear(){this.section=null;this.renderer.clippingPlanes=[];this.cut=null;if(this.pivot){this.restoreMaterials();disposeTree(this.pivot);this.scene.remove(this.pivot);}this.pivot=null;this.root=null;this.materials.clear();this.labels.replaceChildren();}
  restoreMaterials(){for(const [mesh,original]of this.materials){if(mesh.material!==original){for(const m of [mesh.material].flat())if(m!==this.sculptingMaterial)m.dispose();mesh.material=original;}}}
  surface(mode) {
   if (!this.root) return;
@@ -96,9 +96,10 @@ export class SpecimenView{
  draw(dt){if(!this.visible)return;if(this.pivot&&this.spinning){this.pivot.rotateOnWorldAxis(new T.Vector3(0,1,0),T.MathUtils.degToRad(this.speed)*dt);this.dirty=true;}this.orbit.update();if(!this.dirty)return;this.scene.updateMatrixWorld(true);this.renderMesh();
   const project=point=>{
     const world=this.space.localToWorld(point.clone()),p=world.clone().project(this.camera);
+    if(this.section && this.section.distanceToPoint(world)<0)return null;
     if(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))>1)return null;
     this.ray.setFromCamera(new T.Vector2(p.x,p.y),this.camera);
-    const hit=this.ray.intersectObject(this.root,true)[0];
+    const hit=this.ray.intersectObject(this.root,true).find(h=>!this.section||this.section.distanceToPoint(h.point)>=0);
     if(hit&&hit.point.distanceTo(world)>this.radius*.002)return null;
     return [(p.x+1)*this.host.clientWidth/2,(1-p.y)*this.host.clientHeight/2];
   };
