@@ -1,18 +1,6 @@
-# Fieldwork — independent specimen workstation
+# FossMod · FieldWork HOM
 
-An independent, publicly hosted scientific examination gallery for the Travis Downing collection. The original `specimen-gallery` website is maintained separately and remains unchanged. TD-001 is included byte-for-byte from the existing public repository; no scientific identification or physical dimensions have been inferred.
-
-## Run the ready-built version (no npm needed)
-
-Extract this complete archive, open a terminal in `fieldwork`, then:
-
-```sh
-python3 -m http.server 8000 --directory dist
-```
-
-Open **http://localhost:8000**. On Windows use `py -m http.server 8000 --directory dist`.
-
-Do not double-click index.html: browsers restrict catalog fetches under file://. Use localhost or HTTPS, because scan fingerprints use Web Crypto. A phone accessing an ordinary HTTP LAN address may not have Web Crypto available; GitHub Pages HTTPS is the recommended phone testing route.
+[Open the workstation](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
 
 ## Develop
 
@@ -25,7 +13,7 @@ npm test
 npm run build
 ```
 
-The development server prints its URL. `dist/` is the complete portable static website, with bundled JavaScript, CSS and original model. The built site has no CDN, Google Fonts, API keys, analytics or runtime package downloads. Source is in `src/`; catalog and original assets are in `public/`.
+The development server prints its URL. The build writes to `dist/`. Serve it over HTTP or HTTPS so the browser can fetch assets. Catalog models require access to their host.
 
 ## GitHub Pages publishing
 
