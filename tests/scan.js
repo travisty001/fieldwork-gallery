@@ -7,4 +7,4 @@ const {file} = catalog.specimens.find(s => s.id === 'TD-001');
 const response = await fetch(file, {signal: AbortSignal.timeout(90000)});
 assert.ok(response.ok, 'TD-001 download failed (' + response.status + ')');
 export const scan = Buffer.from(await response.arrayBuffer());
-assert.equal(createHash('sha256').update(scan).digest('hex'), '23084536d965e2069bcf7e3d435a8f8ab2b3669c06a4ac31633ab09653d0fcd7');
+assert.equal(createHash('sha256').update(scan).digest('hex'), 'afa3a2beda69dd142f3c284abd9f04baf99cba20160b4d1d4e49ddb99980aba5');
