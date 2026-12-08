@@ -30,6 +30,11 @@ export function plate(v,preset,surface,light,notice){
    ctx.fillRect(x-size/2,y-10,size,20);ctx.fillStyle='#101820';
    ctx.fillText(el.textContent,x,y+4,size-6);
  }
+ if(v.record.mmPerUnit>0){
+   const label=v.entry.longestAxisIn>0?`Owner-measured maximum length: ${v.entry.longestAxisIn} in / ${v.entry.longestAxisIn*25.4} mm`:`Calibrated: ${Number(v.record.mmPerUnit.toPrecision(6))} mm/model unit`;
+   ctx.save();ctx.font='bold 13px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+   const bw=Math.min(w-16,ctx.measureText(label).width+20);ctx.fillStyle='rgba(16,24,32,0.82)';ctx.fillRect(8,h-32,bw,24);ctx.fillStyle='#fff';ctx.fillText(label,18,h-20,bw-20);ctx.restore();
+ }
  sheet.toBlob(blob=>{
    if(!blob)return notice('Plate could not be encoded.');
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
