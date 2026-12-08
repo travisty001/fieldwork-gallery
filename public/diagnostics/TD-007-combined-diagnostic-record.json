@@ -1,0 +1,295 @@
+{
+  "schema": "fieldwork.record.v1",
+  "fingerprint": "7bf8f2338e0a19fcf977a659c05f010f74c7be61cb33a9b839e89b3c873a0216",
+  "poses": {},
+  "markers": [
+    {
+      "id": "P1",
+      "position": [
+        -0.010506001100002353,
+        0.14445458855873836,
+        0.11050372597405426
+      ],
+      "label": "P1 · candidate recess",
+      "note": "Surface landmark; etiological interpretation unverified."
+    },
+    {
+      "id": "P2",
+      "position": [
+        -0.018309412727377582,
+        0.13876968400901216,
+        0.11741666293715446
+      ],
+      "label": "P2 · candidate recess",
+      "note": "Surface landmark; etiological interpretation unverified."
+    },
+    {
+      "id": "P3",
+      "position": [
+        -0.011256131275690487,
+        0.13640549456543086,
+        0.11005073878569271
+      ],
+      "label": "P3 · candidate recess",
+      "note": "Surface landmark; etiological interpretation unverified."
+    },
+    {
+      "id": "P4",
+      "position": [
+        -0.02664590678827824,
+        0.13244813105669756,
+        0.12691919996411039
+      ],
+      "label": "P4 · candidate recess",
+      "note": "Surface landmark; etiological interpretation unverified."
+    },
+    {
+      "id": "C1",
+      "position": [
+        0.01321685668423029,
+        0.15233417407427635,
+        0.17580018244761458
+      ],
+      "label": "C1 · Broad oval cavity",
+      "note": "Broad oval cavity; central surface landmark. Anatomical identity and through-connection unverified."
+    },
+    {
+      "id": "C2",
+      "position": [
+        0.0013896008952059245,
+        0.1543488008186327,
+        0.16462806659105272
+      ],
+      "label": "C2 · Broad near-circular cavity",
+      "note": "Broad near-circular cavity; central surface landmark. Anatomical identity and through-connection unverified."
+    },
+    {
+      "id": "C1a",
+      "position": [
+        0.010351126198538639,
+        0.14681416574753975,
+        0.16645120662370602
+      ],
+      "label": "C1a · Lower elongated sidewall feature",
+      "note": "Lower elongated sidewall feature; depth not independently resolved. Anatomical identity and through-connection unverified."
+    },
+    {
+      "id": "C1b",
+      "position": [
+        0.0029967693669120457,
+        0.15758284449763443,
+        0.16975409331507302
+      ],
+      "label": "C1b · Upper sidewall aperture-like feature",
+      "note": "Upper sidewall aperture-like feature; view-dependent rim. Anatomical identity and through-connection unverified."
+    },
+    {
+      "id": "C2a",
+      "position": [
+        0.018563170234564653,
+        0.1423182709232712,
+        0.1730330105342246
+      ],
+      "label": "C2a · Distinct rounded nested depression",
+      "note": "Distinct rounded nested depression; possible deeper visible surface. Anatomical identity and through-connection unverified."
+    },
+    {
+      "id": "C2b",
+      "position": [
+        -0.0012966880754686234,
+        0.15716586426146847,
+        0.17568371235634667
+      ],
+      "label": "C2b · Upper rim slot",
+      "note": "Upper rim slot; view-dependent margin. Anatomical identity and through-connection unverified."
+    },
+    {
+      "id": "R1",
+      "position": [
+        0.003026842901924589,
+        0.17509325054670954,
+        0.15335262080256315
+      ],
+      "label": "R1 · ridge transect high point",
+      "note": "Highest visible point along chosen image-plane transect between cavity centers in common oblique view. Not anatomical ridge axis."
+    }
+  ],
+  "measurements": [
+    {
+      "id": "P1-P2",
+      "a": [
+        -0.010506001100002353,
+        0.14445458855873836,
+        0.11050372597405426
+      ],
+      "b": [
+        -0.018309412727377582,
+        0.13876968400901216,
+        0.11741666293715446
+      ]
+    },
+    {
+      "id": "P1-P3",
+      "a": [
+        -0.010506001100002353,
+        0.14445458855873836,
+        0.11050372597405426
+      ],
+      "b": [
+        -0.011256131275690487,
+        0.13640549456543086,
+        0.11005073878569271
+      ]
+    },
+    {
+      "id": "P1-P4",
+      "a": [
+        -0.010506001100002353,
+        0.14445458855873836,
+        0.11050372597405426
+      ],
+      "b": [
+        -0.02664590678827824,
+        0.13244813105669756,
+        0.12691919996411039
+      ]
+    },
+    {
+      "id": "P2-P3",
+      "a": [
+        -0.018309412727377582,
+        0.13876968400901216,
+        0.11741666293715446
+      ],
+      "b": [
+        -0.011256131275690487,
+        0.13640549456543086,
+        0.11005073878569271
+      ]
+    },
+    {
+      "id": "P2-P4",
+      "a": [
+        -0.018309412727377582,
+        0.13876968400901216,
+        0.11741666293715446
+      ],
+      "b": [
+        -0.02664590678827824,
+        0.13244813105669756,
+        0.12691919996411039
+      ]
+    },
+    {
+      "id": "P3-P4",
+      "a": [
+        -0.011256131275690487,
+        0.13640549456543086,
+        0.11005073878569271
+      ],
+      "b": [
+        -0.02664590678827824,
+        0.13244813105669756,
+        0.12691919996411039
+      ]
+    },
+    {
+      "id": "C1-C2",
+      "a": [
+        0.01321685668423029,
+        0.15233417407427635,
+        0.17580018244761458
+      ],
+      "b": [
+        0.0013896008952059245,
+        0.1543488008186327,
+        0.16462806659105272
+      ]
+    },
+    {
+      "id": "C1-C1a",
+      "a": [
+        0.01321685668423029,
+        0.15233417407427635,
+        0.17580018244761458
+      ],
+      "b": [
+        0.010351126198538639,
+        0.14681416574753975,
+        0.16645120662370602
+      ]
+    },
+    {
+      "id": "C1-C1b",
+      "a": [
+        0.01321685668423029,
+        0.15233417407427635,
+        0.17580018244761458
+      ],
+      "b": [
+        0.0029967693669120457,
+        0.15758284449763443,
+        0.16975409331507302
+      ]
+    },
+    {
+      "id": "C2-C2a",
+      "a": [
+        0.0013896008952059245,
+        0.1543488008186327,
+        0.16462806659105272
+      ],
+      "b": [
+        0.018563170234564653,
+        0.1423182709232712,
+        0.1730330105342246
+      ]
+    },
+    {
+      "id": "C2-C2b",
+      "a": [
+        0.0013896008952059245,
+        0.1543488008186327,
+        0.16462806659105272
+      ],
+      "b": [
+        -0.0012966880754686234,
+        0.15716586426146847,
+        0.17568371235634667
+      ]
+    },
+    {
+      "id": "R1-C1",
+      "a": [
+        0.003026842901924589,
+        0.17509325054670954,
+        0.15335262080256315
+      ],
+      "b": [
+        0.01321685668423029,
+        0.15233417407427635,
+        0.17580018244761458
+      ]
+    },
+    {
+      "id": "R1-C2",
+      "a": [
+        0.003026842901924589,
+        0.17509325054670954,
+        0.15335262080256315
+      ],
+      "b": [
+        0.0013896008952059245,
+        0.1543488008186327,
+        0.16462806659105272
+      ]
+    }
+  ],
+  "metadata": {
+    "title": "MacDaddy — TD-007",
+    "observations": "Four manually selected candidate recesses. Bite origin and healing status unverified. Extension: two broad cavities on differently facing surfaces across a ridge, with nested aperture-like features. C2a is a distinct deep nested feature; C1a is unresolved. No confirmed biological through-hole or anatomy.",
+    "cavityExamination": "C1 ≈23.7 × 27.5 mm; C2 ≈27.1 × 25.1 mm. Local viewing-normal angle 79.4°. Cavity rim-plane target separation 37.0 mm; central surface-hit chord 15.1 mm. Model is edge-manifold after exact position weld; internal connectivity and physical accuracy unverified."
+  },
+  "mmPerUnit": 919.0366924107212,
+  "scaleSource": "Owner-supplied 14 in maximum axis / 0.38692688 model units"
+}
