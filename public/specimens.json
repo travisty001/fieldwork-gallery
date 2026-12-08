@@ -57,8 +57,11 @@
       "sha256": "7bf8f2338e0a19fcf977a659c05f010f74c7be61cb33a9b839e89b3c873a0216",
       "description": "3D surface scan from the Travis Downing collection.",
       "scan": "standard-model-refinement · 8K diffuse texture enhanced. Original mesh and normal map preserved.",
-      "observations": "Two rounded recesses on adjacent surfaces near the tapered end.",
-      "uncertainty": "Physical scale and cause of the recesses remain unverified."
+      "observations": "Cluster of rounded and irregular recesses near one end; suspected tooth-impact damage, not established.",
+      "uncertainty": "Identification, origin and healing status of recesses unverified. Scale based on owner-supplied maximum length and longest GLB axis span.",
+      "longestAxisIn": 14,
+      "maxSpanUnits": 0.38692688,
+      "measurements": "Longest axis · 14 in (355.6 mm); owner-supplied"
     },
     {
       "id": "TD-008",
