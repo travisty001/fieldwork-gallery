@@ -59,6 +59,19 @@
       "scan": "standard-model-refinement · 8K diffuse texture enhanced. Original mesh and normal map preserved.",
       "observations": "Two rounded recesses on adjacent surfaces near the tapered end.",
       "uncertainty": "Physical scale and cause of the recesses remain unverified."
+    },
+    {
+      "id": "TD-008",
+      "title": "Bowser",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bowser-1add25a947796d71.glb",
+      "images": [],
+      "sha256": "1add25a947796d7142e123fec322bc009a97c071ec5ee1e73f3c0ecefe98d7ea",
+      "longestAxisIn": 15,
+      "maxSpanUnits": 0.36968156303206245,
+      "measurements": "Longest axis · 15 in (381 mm)",
+      "description": "QA-approved surface scan; not assigned to a comparison group.",
+      "scan": "Geometry-preserving refinement; embedded diffuse and normal textures.",
+      "uncertainty": "Identification unverified. Scale based on owner-supplied maximum length."
     }
   ],
   "defaultSpecimen": "TD-005"
