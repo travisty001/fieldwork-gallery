@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TD-001 · Texture comparison | FieldWork HOM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;background:#101418;color:#f2f4f6;font:14px system-ui;display:flex;flex-direction:column}
+header,footer,nav,label{display:flex;align-items:center;gap:10px}
+header,footer{padding:10px 3vw;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #30373b}
+a,output{color:#ffd08a;text-decoration:none}
+strong{letter-spacing:.08em}
+main{position:relative;min-height:0;flex:1;background:#171c21}
+#stage,#labels{width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+#labels{display:flex;pointer-events:none}
+#labels div{flex:1;border:1px solid #2a333b;padding:7px}
+span{display:inline-block;background:#101418df;color:#ffda9d;padding:4px 9px;border-radius:5px;font-weight:600}
+button{font:inherit;color:inherit;background:#222b34;border:1px solid #44505a;border-radius:8px;cursor:pointer;min-height:40px;padding:6px 12px}
+button[aria-pressed=true]{background:#ffcf85;color:#191918;border-color:#ffcf85}
+nav{gap:4px;justify-content:center}
+footer{justify-content:center;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+label{flex:1;max-width:360px;min-width:140px}
+input{width:100%;min-width:50px;accent-color:#ffcd83}
+output{min-width:40px;font-variant-numeric:tabular-nums}
+#message{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:#101418ed;padding:14px;text-align:center;border-radius:10px;width:min(90%,400px)}
+small{color:#b8c6d1;text-align:center;display:block;padding:6px 3px}
+dialog{background:#181e24;color:white;border:1px solid #506070;border-radius:14px;width:min(96vw,880px);padding:12px}
+dialog::backdrop{background:#050709ca}
+section{display:flex;gap:6px;margin:10px 0}
+figure{flex:1;margin:0;min-width:0;text-align:center}
+figure canvas{width:100%;image-rendering:pixelated}
+@media(orientation:portrait){#labels{flex-direction:column}}
+@media(max-width:760px),(max-height:500px){header,footer{gap:5px;padding:5px 8px}body{font-size:12px}nav{flex:auto}button{padding:5px 8px;min-height:36px}small{padding:3px}#labels div{padding:3px}}
+</style></head>
+<body><header><a href="./">‹ FieldWork HOM</a><strong>TD-001 · 7.25 in</strong>
+<nav aria-label="Texture view"><button aria-pressed="true">All three</button><button>Original</button><button>Legacy</button><button>New</button></nav></header>
+<main><canvas id="stage" aria-label="Linked TD-001 texture views"></canvas><div id="labels"></div><div id="message" role="status">Opening TD-001…</div></main>
+<small id="hint">Drag to rotate · Pinch or scroll to zoom · Two fingers to pan</small>
+<footer><label>Rake <input type="range" min="-90" max="90" value="76" id="rake"><output>76°</output></label>
+<button id="loupe" aria-pressed="false" disabled>8K loupe</button><button id="reset">Reset</button></footer>
+<dialog><strong>8K base color · same UV location</strong><section></section>
+<small id="note"></small><button id="close">Back to 3D</button></dialog>
+<script type="module" src="./src/compare.js"></script></body></html>
