@@ -1,19 +1,6 @@
 {
   "specimens": [
     {
-      "id": "TD-004",
-      "title": "300head2",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/300head2.glb",
-      "description": "Research surface scan, cleaned and texture-rebaked.",
-      "scan": "Photographic texture-only graft; original geometry and normal maps retained according to GLB metadata.",
-      "uncertainty": "Identification not established; reconstructed texture patch is not independent surface evidence.",
-      "images": [],
-      "sha256": "90d904b093a65fde7f0220576dd464607faa991a0161df974f25950ac17e90bb",
-      "longestAxisIn": 10,
-      "maxSpanUnits": 0.014699025563371796,
-      "measurements": "Longest axis · 10 in (254 mm)"
-    },
-    {
       "id": "TD-001",
       "title": "Specimen TD-001",
       "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/td-001-d79cb1a1ff5c2695.glb",
@@ -27,55 +14,75 @@
       "images": [],
       "sha256": "d79cb1a1ff5c2695a6d29d93481d787489cccfa4ab3eca2e3041539d1c10e33d",
       "longestAxisIn": 7.25,
-      "maxSpanUnits": 0.35162258589373396
+      "maxSpanUnits": 0.35162258589373396,
+      "previousSha256": "afa3a2beda69dd142f3c284abd9f04baf99cba20160b4d1d4e49ddb99980aba5"
+    },
+    {
+      "id": "TD-004",
+      "title": "300head2",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/300head2.glb?v=aea3ae98af70fd60",
+      "description": "Research surface scan, cleaned and texture-rebaked.",
+      "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved. Includes a photo-projected graft.",
+      "uncertainty": "Identification not established; reconstructed texture patch is not independent surface evidence.",
+      "images": [],
+      "sha256": "aea3ae98af70fd60f1ca07422c97e87418fa7d87cb818d29ea206f4d6c4927c7",
+      "longestAxisIn": 10,
+      "maxSpanUnits": 0.014699025563371796,
+      "measurements": "Longest axis · 10 in (254 mm)",
+      "previousSha256": "90d904b093a65fde7f0220576dd464607faa991a0161df974f25950ac17e90bb"
     },
     {
       "id": "TD-005",
       "title": "Bestscanembedded",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bestscanembedded.glb",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bestscanembedded.glb?v=5274e99fa139fcbc",
       "images": [],
-      "sha256": "45fe58deb68ab30b17fdd0dd0de3502a68ea09bcd51ce3fa6b0062c9201b1446",
+      "sha256": "5274e99fa139fcbcef00096878462dad5d794ad9345d1a4d69d9cd5bb4ab2591",
       "longestAxisIn": 10,
       "maxSpanUnits": 0.29318117525907184,
-      "measurements": "Longest axis · 10 in (254 mm)"
+      "measurements": "Longest axis · 10 in (254 mm)",
+      "previousSha256": "45fe58deb68ab30b17fdd0dd0de3502a68ea09bcd51ce3fa6b0062c9201b1446",
+      "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved."
     },
     {
       "id": "TD-006",
       "title": "Turtlemorter",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/turtlemorter.glb",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/turtlemorter.glb?v=7f0aebd78c2e4542",
       "images": [],
-      "sha256": "a1ac1722a388302f6abf22f24f5126655c374be06864bbd71d611984669c983c",
+      "sha256": "7f0aebd78c2e45423319f8cd39580fd27d781a6dad240ec0c15a9ea6fb7d46f0",
       "description": "3D surface scan from the Travis Downing collection.",
-      "scan": "standard-model-refinement · 8K diffuse texture sharpened. Original mesh and normal map retained.",
-      "uncertainty": "Identification and physical scale unverified."
+      "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved.",
+      "uncertainty": "Identification and physical scale unverified.",
+      "previousSha256": "a1ac1722a388302f6abf22f24f5126655c374be06864bbd71d611984669c983c"
     },
     {
       "id": "TD-007",
       "title": "MacDaddy",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/macdaddy.glb",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/macdaddy.glb?v=bd968330505a856c",
       "images": [],
-      "sha256": "7bf8f2338e0a19fcf977a659c05f010f74c7be61cb33a9b839e89b3c873a0216",
+      "sha256": "bd968330505a856cbf39359d00ee579c9e457f079fa23a1c4e37d39f8d792ef5",
       "description": "3D surface scan from the Travis Downing collection.",
-      "scan": "standard-model-refinement · 8K diffuse texture enhanced. Original mesh and normal map preserved.",
+      "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved.",
       "observations": "Cluster of rounded and irregular recesses near one end; suspected tooth-impact damage, not established.",
       "uncertainty": "Identification, origin and healing status of recesses unverified. Scale based on owner-supplied maximum length and longest GLB axis span.",
       "longestAxisIn": 14,
       "maxSpanUnits": 0.38692688,
-      "measurements": "Longest axis · 14 in (355.6 mm); owner-supplied"
+      "measurements": "Longest axis · 14 in (355.6 mm); owner-supplied",
+      "previousSha256": "7bf8f2338e0a19fcf977a659c05f010f74c7be61cb33a9b839e89b3c873a0216"
     },
     {
       "id": "TD-008",
       "title": "Bowser",
-      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bowser-1add25a947796d71.glb",
+      "file": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/models/bowser-1add25a947796d71.glb?v=719a722fe1ffa06d",
       "images": [],
-      "sha256": "1add25a947796d7142e123fec322bc009a97c071ec5ee1e73f3c0ecefe98d7ea",
+      "sha256": "719a722fe1ffa06d2a9491a154903e557b4df0963e512e97edb471a75c389c1f",
       "longestAxisIn": 15,
       "maxSpanUnits": 0.36968156303206245,
       "measurements": "Longest axis · 15 in (381 mm)",
       "description": "QA-approved surface scan; not assigned to a comparison group.",
-      "scan": "Geometry-preserving refinement; embedded diffuse and normal textures.",
-      "uncertainty": "Identification unverified. Scale based on owner-supplied maximum length."
+      "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved.",
+      "uncertainty": "Identification unverified. Scale based on owner-supplied maximum length.",
+      "previousSha256": "1add25a947796d7142e123fec322bc009a97c071ec5ee1e73f3c0ecefe98d7ea"
     }
   ],
-  "defaultSpecimen": "TD-005"
+  "defaultSpecimen": "TD-001"
 }

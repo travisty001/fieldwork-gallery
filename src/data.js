@@ -30,3 +30,18 @@ export function modelAsset(path,base=document.baseURI){
  return u.href;
 }
 export function saveDownload(value,name){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+
+// Only accept older fingerprints explicitly paired with an identical mesh.
+export function compatibleRecord(record,hash,entry) {
+ const prior = entry?.sha256===hash && entry.previousSha256;
+ if (prior && record.fingerprint===prior) {
+   return {...validateRecord(record,prior),fingerprint:hash};
+ }
+ return validateRecord(record,hash);
+}
+
+export function savedValue(storage,prefix,hash,entry) {
+ const current = storage.getItem(prefix+hash);
+ if (current!==null || entry?.sha256!==hash || !entry.previousSha256) return current;
+ return storage.getItem(prefix+entry.previousSha256);
+}

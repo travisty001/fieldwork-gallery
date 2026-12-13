@@ -2,6 +2,21 @@
 
 [Open the workstation](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
 
+## Standard refinement
+
+The viewer opens the current TD-001. The [comparison page](https://travisty001.github.io/fieldwork-gallery/compare.html) also reads the legacy TD-001 texture.
+
+Run the following with Python 3.10+, NumPy and Pillow installed.
+
+```sh
+python3 tools/standard-model-refinement input.glb output.glb --local-only
+python3 tools/test_refinement.py
+```
+
+The default pass limits brightness to each original 3×3 neighborhood. Use the original export to avoid cumulative sharpening. The optional `--legacy` flag reproduces the earlier filter. ZIP inputs publish by default unless given `--local-only`. Standalone GLBs publish only with `--publish`. Publishing a new specimen requires a distinct title.
+
+For a texture-only replacement, compare all geometry buffers, transforms, material assignments and protected maps before setting `previousSha256`. This allows browser notes and views to follow the verified mesh. Refresh the URL version, SHA-256 manifest and any linked diagnostic records together.
+
 ## Develop
 
 Requires Node.js 20.19+ and npm, with internet only for installing dependencies.
@@ -52,7 +67,7 @@ Keep original archival copies. Copy a self-contained GLB to `public/models/` and
 }
 ```
 
-Paths must be relative and on the same origin. Supporting images come from the catalog, not from the record editor. Metadata edits are local to the browser; they do not modify the published JSON. No precise locality, acquisition date, specimen size or taxonomic identification has been invented for TD-001.
+Model URLs can use external HTTPS storage. Supporting image paths must be relative and on the same origin. Supporting images come from the catalog, not from the record editor. Metadata edits are local to the browser; they do not modify the published JSON. No precise locality, acquisition date, specimen size or taxonomic identification has been invented for TD-001.
 
 ## Current limitations
 
