@@ -1,63 +1,216 @@
 #!/usr/bin/env python3
-"""Refine input.zip to output.glb and publish publicly to Cloudflare and FieldWork HOM.
-Use --local-only to skip publication. Requires NumPy, Pillow, Node, curl, Git SSH and Wrangler.
-Supports model.glb with external RGB diffuse and JPEG normal maps.
-Preserves the entire original binary chunk and verifies the output before saving.
+"""Enhance base color only. ZIP inputs retain automatic publication.
+Standalone embedded GLBs stay local unless --publish is given.
+Requires Pillow and NumPy. Publication also needs the HOM publishing tools.
 """
-import argparse,zipfile
-parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('source')
-parser.add_argument('output')
-parser.add_argument("--title",help="Catalog name (defaults to source archive stem)")
-mode=parser.add_mutually_exclusive_group()
-mode.add_argument("--local-only",action="store_true",help="Keep the output private")
-mode.add_argument("--publish-only",action="store_true",help="Retry publication of an existing refined output")
-args=parser.parse_args()
-from pathlib import Path
-title=(args.title or Path(args.source).stem).strip()
-if args.publish_only:
- from publish_scan import publish
- publish(args.output,title)
- raise SystemExit
-archive=zipfile.ZipFile(args.source)
-import numpy as np,glob,json,struct,io
-from PIL import Image,ImageFilter
-b=archive.read('model.glb')
-if b[:4]!=b'glTF': raise ValueError('Expected GLB')
-meta=json.loads(b[20:20+struct.unpack_from('<I',b,12)[0]])
-mat=meta['materials'][0]
-if len(meta['images'])!=2 or len(meta['buffers'])!=1 or meta['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]['source']!=0 or meta['textures'][mat['normalTexture']['index']]['source']!=1: raise ValueError('Expected diffuse then normal')
-a=Image.open(io.BytesIO(archive.read(meta['images'][0]['uri'])))
-if a.mode!='RGB':raise ValueError('Expected RGB diffuse')
-W,H=a.size
-o=Image.new('RGB',a.size)
-for y in range(0,H,512):
- c=a.crop((0,max(0,y-48),W,min(H,y+560)));l=c.convert('L')
- def g(r):return np.asarray(l.filter(ImageFilter.GaussianBlur(r)),dtype='f')
- v=np.asarray(l,dtype='f');p=g(1.15);q=g(3);s=g(12)
- d=.82*(v-p)+.39*(p-q)+.19*(q-s)
- d=15*np.tanh(d/15)*np.minimum(1,abs(d)/1.8)
- z=np.asarray(c).astype('f');d=np.clip(d,-z.min(2),255-z.max(2))
- h=48 if y else 0
- o.paste(Image.fromarray(np.rint(z+d[:,:,None]).astype('uint8')) .crop((0,h,W,min(h+512,h+H-y))),(0,y))
-f=io.BytesIO();o.save(f,'PNG',compress_level=2)
+import argparse
+import copy
+import hashlib
+import io
+import json
+import struct
+import zipfile
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote
 
-def read(b):
- n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n]),b[28+n:]
-j,m=read(b);data=bytearray(m)
-for i,t in enumerate(j['images']):
- x=archive.read(t.pop('uri')) if i else f.getvalue()
- if not i:t.pop('uri')
- t.update(bufferView=len(j['bufferViews']),mimeType=['image/png','image/jpeg'][i])
- j['bufferViews'].append(dict(buffer=0,byteOffset=len(data),byteLength=len(x)));data.extend(x);data.extend(bytes(-len(data)%4))
-if not x.startswith(b'\xff\xd8'):raise ValueError('Expected JPEG normal')
-j['buffers'][0]['byteLength']=len(data)
-u=json.dumps(j).encode();u+=b' '*(-len(u)%4)
-out=(struct.pack('<4sIII4s',b'glTF',2,28+len(u)+len(data),len(u),b'JSON')+u+struct.pack('<I4s',len(data),b'BIN\0')+data)
-r,w=read(out)
-if not (w[:len(m)]==m and r==j and w[r['bufferViews'][-1]['byteOffset']:][:len(x)]==x): raise ValueError('Verification failed')
-with open(args.output,'xb') as dst:dst.write(out)
-print(len(m),len(w),r['accessors'][0]['count'])
-if not args.local_only:
- from publish_scan import publish
- publish(args.output,title)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def unpack(blob):
+    magic, version, size, n, kind = struct.unpack_from("<4sIII4s", blob)
+    require((magic, version, size, kind) == (b"glTF", 2, len(blob), b"JSON")
+            and n % 4 == 0, "Invalid GLB 2 header")
+    length, tag = struct.unpack_from("<I4s", blob, 20 + n)
+    require(tag == b"BIN\0" and length % 4 == 0 and 28+n+length == size,
+            "Expected exactly one complete BIN chunk")
+    doc = json.loads(blob[20:20+n])
+    buffers = doc["buffers"]
+    require(len(buffers) == 1 and "uri" not in buffers[0], "Expected internal buffer")
+    used = buffers[0]["byteLength"]
+    require(0 <= length-used <= 3, "Inconsistent buffer length")
+    for view in doc["bufferViews"]:
+        offset = view.get("byteOffset", 0)
+        require(view["buffer"] == 0 and 0 <= offset < offset+view["byteLength"] <= used,
+                "Buffer view outside BIN")
+    return doc, blob[28+n:]
+
+
+def pack(doc, data):
+    meta = json.dumps(doc, separators=(",", ":"), allow_nan=False).encode()
+    meta += b" " * (-len(meta) % 4)
+    return (struct.pack("<4sIII4s", b"glTF", 2, 28+len(meta)+len(data), len(meta), b"JSON")
+            + meta + struct.pack("<I4s", len(data), b"BIN\0") + data)
+
+
+def embedded(doc, data, image):
+    index = image["bufferView"]
+    require(0 <= index < len(doc["bufferViews"]), "Invalid image view")
+    view = doc["bufferViews"][index]
+    start = view.get("byteOffset", 0)
+    return data[start:start+view["byteLength"]]
+
+
+def base_images(doc):
+    colors, protected = set(), set()
+
+    def walk(node, path=()):
+        if isinstance(node, list):
+            for child in node:
+                walk(child, path)
+        elif isinstance(node, dict):
+            if "index" in node and path and path[-1].lower().endswith("texture"):
+                idx = node["index"]
+                require(0 <= idx < len(doc["textures"]), "Invalid texture index")
+                texture = doc["textures"][idx]
+                require(not texture.get("extensions"), "Alternate texture sources unsupported")
+                source = texture["source"]
+                require(0 <= source < len(doc["images"]), "Invalid image index")
+                if path == ("pbrMetallicRoughness", "baseColorTexture"):
+                    colors.add(source)
+                else:
+                    protected.add(source)
+            for key, value in node.items():
+                walk(value, path+(key,))
+
+    walk(doc["materials"])
+    require(colors, "No base color texture")
+    require(not colors & protected, "Base color also used as a data map")
+    return colors
+
+
+def enhance(image, strength, legacy=False, rows=512):
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    require(image.mode in ("RGB", "RGBA"), "Expected RGB or RGBA base color")
+    width, height = image.size
+    out = Image.new(image.mode, image.size)
+    # Overlap covers the largest blur, including the final partial strip.
+    for y in range(0, height, rows):
+        top = max(0, y-48)
+        tile = image.crop((0, top, width, min(height, y+rows+48)))
+        gray = tile.convert("L")
+        v = np.asarray(gray, dtype="f")
+        fine, mid, broad = (np.asarray(gray.filter(ImageFilter.GaussianBlur(r)), dtype="f")
+                            for r in (1.15, 3, 12))
+        detail = strength * (.82*(v-fine) + .39*(fine-mid) + .19*(mid-broad))
+        delta = 15*np.tanh(detail/15)*np.minimum(1, abs(detail)/1.8)
+        pixels = np.array(tile)
+        rgb = pixels[:, :, :3].astype("f")
+        delta = np.clip(delta, -rgb.min(2), 255-rgb.max(2))
+        if not legacy:
+            # Do not create brighter or darker extrema along existing edges.
+            low = np.asarray(gray.filter(ImageFilter.MinFilter(3)))
+            high = np.asarray(gray.filter(ImageFilter.MaxFilter(3)))
+            delta = np.clip(delta, low-v, high-v)
+        pixels[:, :, :3] = np.rint(rgb + delta[:, :, None]).astype("uint8")
+        start = y-top
+        out.paste(Image.fromarray(pixels).crop((0, start, width, start+min(rows, height-y))), (0, y))
+    return out
+
+
+def png(image):
+    buf = io.BytesIO()
+    image.save(buf, "PNG", compress_level=2)
+    return buf.getvalue()
+
+
+def refine(blob, external, strength, legacy):
+    from PIL import Image
+
+    original, binary = unpack(blob)
+    colors = base_images(original)
+    doc = copy.deepcopy(original)
+    data = bytearray(binary)
+    expected = []
+    for i, image in enumerate(doc["images"]):
+        uri = image.pop("uri", None)
+        if uri is None:
+            raw = embedded(original, binary, image)
+        else:
+            require(external is not None and "bufferView" not in image,
+                    "Use a ZIP for external images")
+            raw = external(uri)
+        if i in colors:
+            with Image.open(io.BytesIO(raw)) as source:
+                print("Base color", i, source.size, source.mode, flush=True)
+                raw = png(enhance(source, strength, legacy))
+            mime = "image/png"
+        elif uri is not None:
+            with Image.open(io.BytesIO(raw)) as source:
+                require(source.format in ("JPEG", "PNG"), "Expected JPEG or PNG data map")
+                mime = Image.MIME[source.format]
+                source.verify()
+        expected.append(hashlib.sha256(raw).digest())
+        if uri is not None or i in colors:
+            image.update(bufferView=len(doc["bufferViews"]), mimeType=mime)
+            doc["bufferViews"].append(dict(buffer=0, byteOffset=len(data), byteLength=len(raw)))
+            data.extend(raw)
+            data.extend(bytes(-len(data) % 4))
+    doc["buffers"][0]["byteLength"] = len(data)
+    result = pack(doc, data)
+    check, saved = unpack(result)
+    require(check == doc and saved.startswith(binary), "Original binary changed")
+    for key, value in original.items():
+        if key not in ("images", "bufferViews", "buffers"):
+            require(check[key] == value, f"Changed {key}")
+    require(check["bufferViews"][:len(original["bufferViews"])] == original["bufferViews"],
+            "Original views changed")
+    for image, digest in zip(check["images"], expected, strict=True):
+        require(hashlib.sha256(embedded(check, saved, image)).digest() == digest,
+                "Texture verification failed")
+    return result
+
+
+def process(path, strength, legacy):
+    if path.suffix.lower() == ".glb":
+        return refine(path.read_bytes(), None, strength, legacy)
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        models = [PurePosixPath(n) for n in names if n.lower().endswith(".glb")]
+        require(len(models) == 1, "ZIP must contain one GLB")
+        model = models[0]
+
+        def read(uri):
+            part = PurePosixPath(unquote(uri))
+            require(not part.is_absolute() and ".." not in part.parts, "Unsafe image path")
+            name = str(model.parent / part)
+            require(names.count(name) == 1, f"Missing or ambiguous ZIP member {name}")
+            return archive.read(name)
+
+        return refine(archive.read(str(model)), read, strength, legacy)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--title")
+    parser.add_argument("--strength", type=float, default=1.0, help="0 to 1, default 1")
+    parser.add_argument("--legacy", action="store_true", help="Use original detail curve without edge limits")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--local-only", action="store_true")
+    mode.add_argument("--publish", action="store_true")
+    mode.add_argument("--publish-only", action="store_true", help="Retry publication without processing")
+    args = parser.parse_args()
+    if not 0 <= args.strength <= 1:
+        parser.error("--strength must be between 0 and 1")
+    if not args.publish_only:
+        if args.output.exists():
+            parser.error("Output already exists")
+        result = process(args.source, args.strength, args.legacy)
+        with args.output.open("xb") as dst:
+            dst.write(result)
+        print("Verified original BIN, views, scene and textures.",
+              len(result), "bytes SHA256", hashlib.sha256(result).hexdigest())
+    if args.publish_only or args.publish or (not args.local_only and args.source.suffix.lower() == ".zip"):
+        from publish_scan import publish
+        publish(str(args.output), (args.title or args.source.stem).strip())
+
+
+if __name__ == "__main__":
+    main()
