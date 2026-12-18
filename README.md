@@ -84,7 +84,7 @@ Model URLs can use external HTTPS storage. Supporting image paths must be relati
 ## Current limitations
 
 - Requires WebGL 2 and HTTPS or localhost. Static GLB 2.0 meshes must contain their own buffers and textures. Draco, Meshopt, KTX2, skeletal animation and morph targets are unsupported.
-- Comparison uses two WebGL contexts and large scans can exceed available memory. On phones with bitmap resizing, texture dimensions for display and exports are capped at 4096 px or 2048 px on devices reporting at most 4 GB of memory, subject to GPU limits. Desktop uses original textures. Geometry stays intact.
+- Comparison uses two WebGL contexts and large scans can exceed available memory. On phones with bitmap resizing, texture dimensions for display and exports are capped at 4096 px or 2048 px on devices reporting at most 4 GB of memory, subject to GPU limits. Desktop uses original textures. The viewer reduces moving resolution under sustained load and supersamples the settled view within a pixel budget. Geometry stays intact.
 - Original textures can retain shadows from photography. Lighting and clipping reveal only the captured surface. Rotation uses the bounding-box center except for the recorded MacDaddy surface centroid. No anatomical alignment or registration is inferred.
 - Stored data is browser-local. Clearing site storage can remove markers, notes, poses and calibration. A different hostname or port uses separate storage.
 
@@ -101,4 +101,3 @@ New application source: MIT (see LICENSE). Three.js: MIT (`licenses/three-MIT.tx
 In **Inspect**, enable **Section plane** for the active viewport. Select a world axis and move the plane through the scan. The offset is a percentage of the viewing radius. Flip reverses the visible side. Center returns the offset to zero. Clipping hides surface triangles without modifying the file or reconstructing internal anatomy.
 
 In **Inspect**, choose **Magnetic outline** to freeze the rendered surface. Tap near successive edges and close the outline with three or more anchors. Adjust the snap radius, line width, color or fill. Undo reopens a closed path. Save PNG before leaving the editor. The outline is a 2D image annotation and is separate from 3D measurements.
-

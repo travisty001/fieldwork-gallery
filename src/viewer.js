@@ -153,7 +153,7 @@ export class SpecimenView {
     this.width = w;
     this.height = h;
     if (this.transition) this.advanceTransition(1);
-    this.renderer.setSize(w, h, false);
+    this.renderer.setDrawingBufferSize(w, h, 1);
     const c = this.camera,
       t = this.target;
     const ratio =
@@ -423,6 +423,32 @@ export class SpecimenView {
     }
     this.dirty = true;
   }
+  // Multisampling every frame is expensive on integrated GPUs. Keep the
+  // camera aspect and mesh fixed and supersample once motion settles.
+  updateResolution(moving, dt) {
+    if (!this.width || !this.height) return;
+    const pixels = this.width * this.height;
+    let ratio;
+    if (moving) {
+      this.stillTime = 0;
+      this.runTime = (this.runTime || 0) + dt;
+      this.runFrames = (this.runFrames || 0) + 1;
+      // Respond once per run, after shader compilation and the first frames.
+      // One-way adjustment prevents repeated reallocation near the threshold.
+      if (this.runTime >= 1.6 && this.runFrames / this.runTime < 45) this.constrained = true;
+      ratio = Math.min(1, Math.sqrt(1400000 / pixels)) * (this.constrained ? 0.8 : 1);
+    } else {
+      this.stillTime = (this.stillTime || 0) + dt;
+      if (dt && this.stillTime < 0.14) return;
+      this.runTime = this.runFrames = 0;
+      this.constrained = false;
+      ratio = Math.max(1, Math.min(2, Math.sqrt(3200000 / pixels)));
+    }
+    if (this.renderer.getPixelRatio() !== ratio) {
+      this.renderer.setDrawingBufferSize(this.width, this.height, ratio);
+      this.dirty = true;
+    }
+  }
   draw(dt) {
     if (!this.visible || this.contextLost) return;
     if (dt > 0 && this.transition) this.advanceTransition(dt);
@@ -451,6 +477,7 @@ export class SpecimenView {
     const moving =
       dt > 0 && (this.spinning || this.following || this.transition || this.linkedMotion);
     this.linkedMotion = false;
+    if (this.root) this.updateResolution(moving, dt);
     if (!this.dirty && !(this.labels.hidden && !moving)) return;
     if (this.dirty) this.renderMesh();
     this.dirty = false;

@@ -46,7 +46,7 @@ export function createMeshViewer(canvas) {
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: !globalThis.matchMedia?.('(pointer: coarse)').matches,
+      antialias: false,
       alpha: false,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,

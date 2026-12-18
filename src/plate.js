@@ -115,8 +115,7 @@ export function cleanPNG(v, { preset, surface }, failure) {
   const ratio = renderer.getPixelRatio();
   const label = ['original', 'matte'].includes(surface) ? preset + '-' + surface : surface;
   try {
-    renderer.setPixelRatio(1);
-    renderer.setSize(Math.round(w * factor), Math.round(h * factor), false);
+    renderer.setDrawingBufferSize(Math.round(w * factor), Math.round(h * factor), 1);
     v.renderMesh();
     canvas.toBlob((blob) => {
       if (!blob) return failure('PNG encoding failed.');
@@ -129,8 +128,7 @@ export function cleanPNG(v, { preset, surface }, failure) {
   } catch {
     failure('Could not save this view as a PNG.');
   } finally {
-    renderer.setSize(w, h, false);
-    renderer.setPixelRatio(ratio);
+    renderer.setDrawingBufferSize(w, h, ratio);
     v.renderMesh();
   }
 }
@@ -157,7 +155,7 @@ export function rakePair(v, snapshot, failure) {
   ctx.fillStyle = '#f3f1ec';
   ctx.font = '500 28px sans-serif';
   try {
-    renderer.setSize(width, height, false);
+    renderer.setDrawingBufferSize(width, height, 1);
     v.surface(matte ? 'matte' : 'original');
     for (const [i, key] of ['left', 'right'].entries()) {
       const x = wide ? 0 : i * (width + 2),
@@ -188,8 +186,7 @@ export function rakePair(v, snapshot, failure) {
       ...snapshot.light,
       shadows: ['original', 'matte'].includes(snapshot.surface) && snapshot.light.shadows,
     });
-    renderer.setSize(w, h, false);
-    renderer.setPixelRatio(ratio);
+    renderer.setDrawingBufferSize(w, h, ratio);
     v.renderMesh();
   }
 }

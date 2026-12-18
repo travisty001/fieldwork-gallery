@@ -118,3 +118,30 @@ test('labels return on pause and single-frame export never advances the turntabl
   view.draw(0.05);
   assert.equal(view.labels.hidden, false);
 });
+
+test('moving resolution backs off under sustained load and returns to detail at rest', () => {
+  const v = scan(1, 0.4, 1);
+  let ratio = 1, changes = 0;
+  v.width = 1280;
+  v.height = 720;
+  v.renderer = {
+    getPixelRatio: () => ratio,
+    setDrawingBufferSize(w, h, next) {
+      assert.equal(w / h, 1280 / 720);
+      ratio = next;
+      changes++;
+    },
+  };
+  for (let f = 0; f < 100; f++) v.updateResolution(true, 1 / 30);
+  assert.equal(changes, 1);
+  assert.equal(ratio, 0.8);
+  for (let f = 0; f < 100; f++) v.updateResolution(true, 1 / 60);
+  assert.equal(changes, 1);
+  v.updateResolution(false, 0.04);
+  assert.equal(ratio, 0.8);
+  v.updateResolution(false, 0.12);
+  assert.ok(ratio > 1);
+  assert.equal(changes, 2);
+  v.updateResolution(true, 1 / 60);
+  assert.equal(ratio, 1);
+});
