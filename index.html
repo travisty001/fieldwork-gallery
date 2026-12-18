@@ -1,101 +1,189 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191b1d"><meta name="description" content="Independent surface scan examination workspace. Document observations without presuming identification."><title>FieldWork HOM</title></head><body>
-<main><div id="workbench"><div class="bench-toolbar"><h1><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">F<span>／</span></span><span>FieldWork HOM</span></a></h1><div class="segmented"><button id="single" aria-pressed="true">Single specimen</button><button id="compare" aria-pressed="false">Compare two</button></div><label class="check"><input id="linked" type="checkbox" checked> Link views & rotation</label><button id="fullscreen" aria-label="Fullscreen">⛶ Fullscreen</button></div>
-<div id="views" class="views"></div><div id="dock" role="group" aria-label="Bench panels">
-<div id="tool-status" hidden>
-  <span id="tool-message" role="status"></span>
-  <button id="tool-done">Done</button>
-</div>
-<details name="bench">
-  <summary>Views</summary>
-  <div class="sheet">
-    <div id="poses"></div>
-    <a href="./compare.html" style="color:#ffd08a;display:block;padding:10px 0">TD-001 · Compare original, legacy and new textures ↗</a>
-    <div class="tool-row view-defaults">
-      <button id="fit-rotation">Fit full rotation</button>
-      <button id="save-default">Save as default</button>
-      <button id="restore-default">Restore default</button>
-    </div>
-    <p class="hint">The default stores pose, zoom and lighting for this specimen.</p>
-    <output id="default-status"></output>
-  </div>
-</details>
-<details name="bench" class="light-panel">
-  <summary>Light &amp; surface</summary>
-  <div class="sheet light-settings">
-    <div id="presets" class="presets"></div>
-    <div id="section-tools">
-<label><input type="checkbox" id="cut"> Section plane</label>
-<div id="cut-options" hidden>
-<select aria-label="Section axis" id="cut-axis"><option>X</option><option>Y</option><option>Z</option></select>
-<input aria-label="Section position" id="cut-depth" type="range" min="-100" max="100" value="0">
-<output id="cut-value">0%</output><button id="cut-flip" aria-pressed="false">Flip</button><button id="cut-reset">Center</button>
-</div></div>
-<details id="advanced">
-      <summary>Advanced</summary>
-      <div class="light-controls">
-        <div id="light-sliders"></div>
-        <div>
-          <label class="field">Surface display
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#202225">
+  <meta name="description" content="Inspect, light, compare and document 3D surface scans.">
+  <title>Fieldwork</title>
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+  <main id="workbench">
+    <header class="bench-toolbar">
+      <h1>
+        <svg viewBox="0 0 36 36" class="brand-mark" aria-hidden="true">
+          <path d="M7 8C12 5 22 1 27 5s8 15 5 20-13 10-19 7S-2 15 7 8Z"/>
+          <path d="M10 11C15 8 22 5 25 8s6 12 3 15-9 8-14 5S3 15 10 11Z"/>
+          <path d="M13 14c4-3 8-5 10-2s4 8 1 10-7 5-10 1-5-7-1-9Z"/>
+          <path d="M16 17c3-3 5-3 5 1 0 3-5 5-5-1Z"/>
+        </svg>
+        <span>Fieldwork</span>
+      </h1>
+      <label class="check link-check"><input id="linked" type="checkbox" checked>Link views</label>
+      <button id="compare" aria-pressed="false" title="Compare two specimens" aria-label="Compare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="8" height="16" rx="1.5"/></svg>
+        <span>Compare</span>
+      </button>
+      <button id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      </button>
+      <button id="clean" class="primary" title="Save the current view without labels" aria-label="Save clean PNG">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>Save PNG</span>
+      </button>
+    </header>
+    <div id="views" class="views"></div>
+    <div id="dock" role="group" aria-label="Workspace tools">
+      <div id="tool-status" hidden>
+        <span id="tool-message" role="status"></span>
+        <button id="tool-done">Done</button>
+      </div>
+      <details name="bench">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg>
+          Views
+        </summary>
+        <div class="sheet">
+          <div class="panel-heading">
+            <h2>Views</h2>
+            <button class="sheet-close" aria-label="Close views"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+          </div>
+          <div id="poses"></div>
+          <button id="fit-rotation">Fit full rotation</button>
+          <h3>Starting view</h3>
+          <p class="hint">Save the angle, zoom and lighting for this specimen on this device.</p>
+          <div class="tool-row view-defaults">
+            <button id="save-default">Save default</button>
+            <button id="restore-default">Restore default</button>
+          </div>
+          <output id="default-status"></output>
+        </div>
+      </details>
+      <details name="bench" class="light-panel">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>
+          Lighting
+        </summary>
+        <div class="sheet light-settings">
+          <div class="panel-heading">
+            <h2>Lighting</h2>
+            <button class="sheet-close" aria-label="Close lighting"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+          </div>
+          <div id="presets" class="presets"></div>
+          <p id="preset-hint" class="hint"></p>
+          <label class="field surface">Surface
             <select id="surface">
               <option value="original">Original texture</option>
+              <option value="matte">Neutral matte</option>
               <option value="clay">Sculpting matcap</option>
               <option value="normals">Surface normals</option>
               <option value="wire">Wireframe</option>
               <option value="silhouette">Silhouette</option>
             </select>
           </label>
-          <div class="light-readout"><span id="light-direction" aria-hidden="true">↗</span>
-            <p>Light follows the camera.<small>Use Original texture to see directional lighting.</small></p>
-          </div>
-          <div class="lighting"></div>
+          <button id="pair" title="Save the same angle under left and right raking light">Save raking pair · PNG</button>
+          <p id="light-hint" class="hint"></p>
+          <div id="light-sliders"></div>
+          <label class="check"><input id="shadows" type="checkbox" checked>Cast shadows</label>
         </div>
-      </div>
-    </details>
-  </div>
-</details>
-<details name="bench" class="notebook">
-  <summary>Specimen record</summary>
-  <div class="sheet">
-    <div class="tool-row record-tools">
-      <button id="observe" aria-pressed="true">Navigate</button>
-      <button id="annotate" aria-pressed="false">Label point</button>
-      <button id="measure" aria-pressed="false">Measure</button>
-      <button id="plate" title="Save the active view with visible markup">Save plate · PNG</button>
-      <button id="outline">Magnetic outline</button>
+      </details>
+      <details name="bench" class="inspect-panel">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>
+          Inspect
+        </summary>
+        <div class="sheet">
+          <div class="panel-heading">
+            <h2>Inspect</h2>
+            <button class="sheet-close" aria-label="Close inspection tools"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+          </div>
+          <div class="record-tools">
+            <button id="observe" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3M9 5l3-3 3 3m4 4 3 3-3 3M9 19l3 3 3-3"/></svg>
+              Navigate
+            </button>
+            <button id="annotate" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Label point
+            </button>
+            <button id="measure" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 16 2l6 6L8 22ZM6 12l2 2m2-6 2 2m2-6 2 2"/></svg>
+              Measure
+            </button>
+            <button id="outline">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 9-4m3 2 3 8m-2 3L8 20m-3-2L4 10"/><circle cx="4" cy="8" r="2"/><circle cx="16" cy="4" r="2"/><circle cx="20" cy="16" r="2"/><circle cx="6" cy="20" r="2"/></svg>
+              Magnetic outline
+            </button>
+          </div>
+          <p id="tool-help" class="hint">Drag to orbit. Pinch or scroll to zoom. Pan with two fingers or the right mouse button.</p>
+          <div id="section-tools">
+            <label class="check"><input type="checkbox" id="cut">Section plane</label>
+            <div id="cut-options" hidden>
+              <select aria-label="Section axis" id="cut-axis"><option>X</option><option>Y</option><option>Z</option></select>
+              <input aria-label="Section position" id="cut-depth" type="range" min="-100" max="100" value="0">
+              <output id="cut-value">0%</output>
+              <button id="cut-flip" aria-pressed="false">Flip</button>
+              <button id="cut-reset">Center</button>
+            </div>
+          </div>
+          <p class="hint" id="texture-info"></p>
+          <h3>Scale</h3>
+          <p id="scale-summary" class="hint"></p>
+          <details>
+            <summary>Calibrate measurements</summary>
+            <p class="hint">Distances are straight lines between two points. Clear the factor to use model units.</p>
+            <div class="calibration">
+              <label class="field">Millimetres per model unit<input id="calibration" type="number" min="0" step="any" placeholder="Unknown"></label>
+              <label class="field">Calibration source<input id="scale-source" placeholder="Reference measurement"></label>
+              <button id="save-scale">Apply scale</button>
+            </div>
+          </details>
+        </div>
+      </details>
+      <details name="bench" class="notebook">
+        <summary>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4M11 8h5m-5 4h4"/></svg>
+          Notes
+        </summary>
+        <div class="sheet">
+          <div class="panel-heading">
+            <h2>Notes</h2>
+            <button class="sheet-close" aria-label="Close notes"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+          </div>
+          <label class="field target">Working view
+            <select id="active"><option value="0">A — primary</option><option value="1" disabled>B — comparison</option></select>
+          </label>
+          <h3 id="record-title">Specimen record</h3>
+          <button id="plate" title="Save the active view with visible markup">Save annotated PNG</button>
+          <p id="notice" role="status">Notes stay in this browser. Export JSON for a portable copy.</p>
+          <h3>Measurements</h3>
+          <div id="measurements" class="entries"></div>
+          <div class="marker-heading"><h3>Observations</h3><span id="marker-count">0 MARKERS</span></div>
+          <div id="markers" class="entries"></div>
+          <details>
+            <summary>Specimen details</summary>
+            <form id="metadata"><div id="record-fields"></div><button type="submit" class="primary">Save record locally</button></form>
+            <div id="images" class="reference-images"></div>
+          </details>
+          <div class="tool-row record-files">
+            <button id="export">Export JSON</button>
+            <label class="button">Import JSON<input id="import" type="file" accept="application/json,.json"></label>
+          </div>
+        </div>
+      </details>
     </div>
-    <div class="notebook-header">
-      <h2 id="record-title">Specimen record</h2>
-      <label class="field target">Working view
-        <select id="active"><option value="0">A — primary</option><option value="1" disabled>B — comparison</option></select>
-      </label>
-    </div>
-    <p id="scale-summary" class="hint"></p>
-    <p id="notice" role="status">Notes stay in this browser. Export JSON for a portable copy.</p>
-    <h3>Point-to-point measurements</h3>
-    <div id="measurements" class="entries"></div>
-    <div class="panel-heading"><h3>Surface observations</h3><span id="marker-count" class="tag">0 MARKERS</span></div>
-    <p id="tool-help" class="hint">Drag to orbit · pinch or scroll to zoom · two fingers or right-drag to pan.</p>
-    <div id="markers" class="entries"></div>
-    <details>
-      <summary>Scale &amp; source</summary>
-      <p class="hint">Distances are straight lines between two points. Clear the factor to use model units.</p>
-      <div class="calibration">
-        <label class="field">Millimetres per model unit<input id="calibration" type="number" min="0" step="any" placeholder="Unknown"></label>
-        <label class="field">Calibration source<input id="scale-source" placeholder="Reference measurement"></label>
-        <button id="save-scale">Apply scale</button>
-      </div>
-    </details>
-    <details>
-      <summary>Specimen notes &amp; uncertainty</summary>
-      <form id="metadata"><div id="record-fields"></div><button type="submit" class="primary">Save record locally</button></form>
-      <div id="images" class="reference-images"></div>
-    </details>
-    <div class="tool-row record-files">
-      <button id="export">Export JSON</button>
-      <label class="button">Import JSON<input id="import" type="file" accept="application/json,.json"></label>
-    </div>
-  </div>
-</details>
-</div></div>
-<footer><span>FieldWork HOM / Independent scientific examination</span><span>Original scan data preserved · No identification implied</span></footer></main>
-<dialog id="marker-dialog"><form method="dialog"><p class="eyebrow">SURFACE OBSERVATION</p><h2 id="dialog-title">New marker</h2><label class="field">Label<input id="marker-label" required maxlength="120" placeholder="e.g. Depression near edge"></label><label class="field">Observation / uncertainty<textarea id="marker-note" rows="4" maxlength="4000" placeholder="Describe what is visible. Separate interpretation from observation."></textarea></label><div class="tool-row"><button value="cancel" formnovalidate>Cancel</button><button id="marker-save" value="save" class="primary">Save marker</button></div></form></dialog><script type="module" src="/src/main.js"></script></body></html>
+  </main>
+  <dialog id="marker-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title">New marker</h2>
+      <label class="field">Label<input id="marker-label" required maxlength="120" placeholder="e.g. Depression near edge"></label>
+      <label class="field">Observation<textarea id="marker-note" rows="4" maxlength="4000" placeholder="Describe what you see and any uncertainties."></textarea></label>
+      <div class="tool-row"><button value="cancel" formnovalidate>Cancel</button><button id="marker-save" value="save" class="primary">Save marker</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

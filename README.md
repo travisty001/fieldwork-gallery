@@ -1,6 +1,6 @@
-# FossMod · FieldWork HOM
+# Fieldwork
 
-[Open the workstation](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
+[Open the published main branch](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
 
 ## Standard refinement
 
@@ -28,6 +28,8 @@ npm test
 npm run build
 ```
 
+The Vite development and preview servers stream the configured Cloudflare scans through the same origin because the bucket permits browser requests from GitHub Pages. Run `npm run build` then `npx vite preview --host 127.0.0.1` for a private local preview.
+
 The development server prints its URL. The build writes to `dist/`. Serve it over HTTP or HTTPS so the browser can fetch assets. Catalog models require access to their host.
 
 ## GitHub Pages publishing
@@ -36,16 +38,26 @@ This separate repository deploys automatically from `main` using `.github/workfl
 
 ## Examine a scan
 
-- Choose a catalog entry or use **Open GLB**. Local GLBs are read inside the browser and never uploaded.
-- Drag to orbit; wheel/pinch to zoom; right-drag or two fingers to pan. View buttons use the model's coordinate axes, not anatomical directions.
-- **Rotate** turns the specimen around the center of its axis-aligned geometry bounding box. Speed and CW/CCW are adjustable. Orthographic projection removes perspective depth scaling. The object's outline can still naturally change as different sides face the camera.
-- **Studio / Raking / Cross-light / Silhouette / Flat** are always visible. Adjust azimuth, elevation, key strength, ambient and opposing fill. Lighting is shared between both views.
-- **Original texture / Neutral matte / Surface normals / Wireframe** changes display materials, never stored geometry. Silhouette uses a dark unlit material on a light background. Flat uses ambient illumination; it is not a photometric reconstruction.
-- **Compare two** opens B. Select a catalog entry or another local GLB there. Link views to match camera angles, normalized pan/zoom and rotation; unlink to examine independently. Both models fit their own viewport: this is NOT a shared physical-size comparison.
-- **Place marker** pauses rotation and disables orbit while placing. Tap the surface, enter a neutral label and observation. Edit from the numbered marker or notebook. Remove from the notebook. Use **Navigate** to orbit again.
-- **Measure**: tap two surface points in the same view. Blue lines connect those original-scene coordinates; lines remain visible through the specimen. Distances are straight-line chords, not geodesic surface distances. They use model units until calibrated.
-- To calibrate, enter a verified number of millimetres per original model unit AND a source. For example, if a verified physical span is L mm and its corresponding model span is D model units, use L/D. Do not use an estimated species size as calibration. Clear the factor to restore unknown scale.
-- Save edited metadata with **Save record locally**. Export JSON for backup or transfer. Import replaces the current record after confirmation and only accepts the exact same GLB SHA-256 fingerprint. A re-exported or edited GLB needs a new record even if it looks similar.
+- TD-001 opens on the turntable at 8°/s. Choose another scan or **Open GLB** to read a self-contained file locally. Each load starts rotation in Navigate mode. Touching the scan or scrolling over it pauses rotation. Use **Rotate** to resume. **Fit** frames the entire turn and **Reset** returns to the front. Space toggles the turntable and F fits while the canvas has focus.
+- Drag to orbit, pinch or scroll to zoom, and use two fingers or the right mouse button to pan. Under **Views**, choose a side or **Set views** to define your own front, top or profile. The camera uses perspective. Initial angles describe model axes. **Save default** stores pose, zoom and lighting locally for that scan.
+- **Compare** opens view B. Choose a second scan. Linked views share camera movement and turntable speed, with independent fit for each shape. For matching profiles, set a front on each scan, then choose Front with Link views checked. Each scan fills its own frame, so apparent size cannot establish relative physical size.
+- **Inspect** offers a section plane, magnetic outline, labels and straight-line measurements. Select Label point and tap the mesh, or Measure and tap two endpoints on the same scan. **Done** restores navigation. Labels hide during motion and return when the camera and model stop. The annotated export also checks visibility at its capture angle.
+- To calibrate, supply millimetres per model unit and the measurement source. For a verified physical span L in mm and corresponding model span D, use L/D. Unknown scales show model units. Measurements are straight chords and inherit scan and endpoint errors.
+- **Notes** stores observations, calibrated measurements and specimen details in this browser. Export JSON to back up a record. Import requires the matching SHA-256 fingerprint or a verified predecessor with unchanged geometry. Export from the live site before transferring notes to a separate preview origin.
+
+## Lighting and photography
+
+| Setup | Use |
+| --- | --- |
+| Catalog | Even illumination with cast shadows off for color records |
+| Three-point | Offset key, weaker front fill and rear rim for an overall view |
+| Rake left / Rake right | Matched keys at 8° elevation for checking shallow relief |
+| Overhead | Steep illumination for overhangs and ledges |
+| Rim light | Rear illumination for a profile against the dark background |
+
+The light rig follows the camera. Azimuth is measured from the camera toward screen right. The sliders control key direction, key intensity, ambient, fill and rim. Shadows come from the key. Switch to Neutral matte to evaluate mesh relief without captured color or normal maps. Matcap, normals, wireframe and silhouette ignore scene lighting.
+
+**Save PNG** captures the active view with no overlays at up to 3200 pixels on the long edge. **Lighting → Save raking pair** renders both directions in one image with identical framing and turntable angle, using neutral matte if selected and the scan texture otherwise. **Notes → Save annotated PNG** includes visible marks, lighting information, source fingerprint and scale information.
 
 ## Add records and supporting photographs
 
@@ -71,20 +83,14 @@ Model URLs can use external HTTPS storage. Supporting image paths must be relati
 
 ## Current limitations
 
-- Requires WebGL 2 and HTTPS/localhost. This environment's preview Chrome explicitly disabled WebGL, so GPU appearance, live picking, synchronized interaction, fullscreen and real Android gestures still need device acceptance testing. See `docs/TESTING.md` for precisely what passed.
-- Supports self-contained GLB 2.0 static meshes. Draco, Meshopt, KTX2, external sidecars, skeletal animation and morph targets are rejected with clear errors. No scan is converted or compressed automatically.
-- Two comparison views use two GPU contexts and load assets separately. Large meshes/textures can exhaust mobile memory; there is no decimation or texture downsampling. Pixel ratio is capped at 1.5. The included original is about 34 MB.
-- Lighting uses real directional lights and surface normals, without cast-shadow maps or ambient occlusion. Baked texture lighting cannot be removed. Extremely metallic materials may look dark without an environment map; use neutral matte for shape inspection.
-- Rotation uses bounding-box center, not center of mass. Props/stands are included in that bound. No automatic stand removal, anatomical reorientation, mesh registration or alignment is attempted.
-- Notes and calibration are browser-local and shared for the same exact file in both views. Export JSON before clearing browser data. No multi-user collaboration or cloud persistence.
-- The record editor requires pressing Save. Switching the working specimen before saving discards unsaved form edits. Marker/measurement edits save immediately.
-- Surface markers remain in original GLB scene coordinates. Back-facing markers are hidden using ray tests with a small numerical tolerance. Hundreds of markers can reduce rendering speed.
-- Measurements inherit scan distortion, calibration and picking error. No error bars are calculated. Displayed significant figures are numerical formatting, not a claim of scientific accuracy.
-- Supporting image display is available, but image upload, catalog authoring UI, slicing, mesh editing, Gaussian splats and side-by-side physical scale normalization are not included.
+- Requires WebGL 2 and HTTPS or localhost. Static GLB 2.0 meshes must contain their own buffers and textures. Draco, Meshopt, KTX2, skeletal animation and morph targets are unsupported.
+- Comparison uses two WebGL contexts and large scans can exceed available memory. On phones with bitmap resizing, texture dimensions for display and exports are capped at 4096 px or 2048 px on devices reporting at most 4 GB of memory, subject to GPU limits. Desktop uses original textures. Geometry stays intact.
+- Original textures can retain shadows from photography. Lighting and clipping reveal only the captured surface. Rotation uses the bounding-box center except for the recorded MacDaddy surface centroid. No anatomical alignment or registration is inferred.
+- Stored data is browser-local. Clearing site storage can remove markers, notes, poses and calibration. A different hostname or port uses separate storage.
 
-## Architecture and validation
+## Validation
 
-Read `docs/ARCHITECTURE.md`, `docs/SOURCE_REVIEW.md`, and `docs/TESTING.md`. Ten automated checks cover the actual model's geometry parsing, data validation, coordinate round trips, centered rotation and orthographic scale invariance. The build is included and does not need a toolchain to serve.
+Run `npm test` and `npm run build`. Geometry and data tests fetch the catalog TD-001 and verify its checksum. Motion tests compare angular travel at different refresh rates, exercise interruption and camera transitions, and check caching and visibility behavior. Lighting tests check rig symmetry, control ranges and direction. Device frame rates depend on scan complexity, GPU and screen size.
 
 ## Rights
 
@@ -92,6 +98,7 @@ New application source: MIT (see LICENSE). Three.js: MIT (`licenses/three-MIT.tx
 
 ## Section plane and magnetic outline
 
-In **Light & surface**, enable **Section plane** for the active viewport. Select a world axis and move the plane through the scan. The offset is a percentage of the viewing radius. Flip reverses the visible side. Center returns the offset to zero. Clipping hides surface triangles without modifying the file or reconstructing internal anatomy.
+In **Inspect**, enable **Section plane** for the active viewport. Select a world axis and move the plane through the scan. The offset is a percentage of the viewing radius. Flip reverses the visible side. Center returns the offset to zero. Clipping hides surface triangles without modifying the file or reconstructing internal anatomy.
 
-In **Specimen record**, choose **Magnetic outline** to freeze the rendered surface. Tap near successive edges and close the outline with three or more anchors. Adjust the snap radius, line width, color or fill. Undo reopens a closed path. Save PNG before leaving the editor. The outline is a 2D image annotation and is separate from 3D measurements.
+In **Inspect**, choose **Magnetic outline** to freeze the rendered surface. Tap near successive edges and close the outline with three or more anchors. Adjust the snap radius, line width, color or fill. Undo reopens a closed path. Save PNG before leaving the editor. The outline is a 2D image annotation and is separate from 3D measurements.
+
