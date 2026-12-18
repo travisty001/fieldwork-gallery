@@ -433,7 +433,11 @@ async function loadCatalog(v, entry) {
   v.abort = new AbortController();
   v.say('Loading scan…');
   try {
-    const r = await fetch(modelAsset(entry.file), { signal: v.abort.signal, credentials: 'omit' });
+    // The private preview serves GLBs behind the same sign-in as the catalog.
+    // Keep session cookies on this origin only, including across redirects.
+    const r = await fetch(modelAsset(entry.file), { signal: v.abort.signal, credentials: 'same-origin' });
+    if (r.status === 401)
+      throw Error('This scan requires sign-in. Reopen Fieldwork in the account that owns this preview.');
     if (!r.ok)
       throw Error(`Download failed (HTTP ${r.status}). Check the catalog model URL and storage access.`);
     const buffer = await readScan(r, (progress) => {
