@@ -1,6 +1,6 @@
 # Fieldwork
 
-[Open the published main branch](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
+[Open Fieldwork](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
 
 ## Standard refinement
 
@@ -34,7 +34,9 @@ The development server prints its URL. The build writes to `dist/`. Serve it ove
 
 ## GitHub Pages publishing
 
-This separate repository deploys automatically from `main` using `.github/workflows/pages.yml`: GitHub Actions installs exact locked dependencies, runs tests, builds the relative-path static site, and deploys `dist/` over HTTPS. The original `specimen-gallery` repository is not modified. Updates should be committed and pushed to this repository. No files or models are uploaded by visitors using the browser-only `Open GLB` control.
+The Studio workbench is the only Fieldwork viewer at the [gallery address](https://travisty001.github.io/fieldwork-gallery/). Push changes to `main` to trigger `.github/workflows/pages.yml`. GitHub Actions installs locked dependencies, tests the code, builds relative assets, and publishes the new `dist/` to Pages. The [Drift screensaver](https://travisty001.github.io/fieldwork-gallery/drift.html), TD-001 texture comparison, and [TD-007 diagnostic plates](https://travisty001.github.io/fieldwork-gallery/diagnostics/td-007.html) have dedicated links.
+
+Keep the production origin and storage keys stable so returning browsers can retrieve saved notes and views. The local preview has its own browser storage. Open GLB reads files locally.
 
 ## Examine a scan
 

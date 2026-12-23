@@ -1,39 +1,19 @@
-# Validation and acceptance checklist
+# Fieldwork release checks
 
-## Completed in this build
+## Automated checks
 
-- [x] `npm test`: ten checks pass.
-- [x] Included TD-001 parses as a self-contained GLB and has mesh geometry and texture references.
-- [x] Invalid/truncated, external-resource, compressed and animated GLBs are rejected by preflight tests.
-- [x] Import validation rejects wrong-file fingerprints, non-finite marker positions and incomplete calibration.
-- [x] Original-coordinate point-to-point distance is translation invariant.
-- [x] Actual TD-001 bounding-box center remains at world origin through a full rotation.
-- [x] Marker coordinates round-trip through centering and rotation.
-- [x] Orthographic projected scale is independent of depth.
-- [x] Display rotations do not mutate sampled vertex buffers.
-- [x] `npm run build` produces static relative assets with the local Three.js dependency graph resolved.
-- [x] Original/public/dist GLB SHA-256 checks match (see CHECKSUMS.txt).
-- [x] Desktop page layout and WebGL-unavailable message inspected in preview Chrome.
+Run `npm ci`, `npm test`, and `npm run build` in a clean checkout. The test suite downloads the catalog TD-001 from R2 and verifies its SHA-256. Geometry tests stub bitmap decoding. Use a WebGL 2 browser to check the rendered scan.
 
-Geometry tests stub image decoding only; they do not verify texture color or GPU rendering. The preview browser reports `GL_VENDOR = Disabled, GL_RENDERER = Disabled`, so it cannot create a WebGL context. This is an explicit verification limit, not a passed 3D browser test. The source retains all textures, and no fabricated rendered specimen is substituted.
+The tests cover GLB validation, pose and record compatibility, calibrated measurements, camera framing, rotation, linked movement, light presets, and texture limits. For scan processing changes, also run `python3 tools/test_refinement.py` with the dependencies in the README.
 
-## Required acceptance on WebGL-enabled Chrome / Android
+## Browser checks
 
-- [ ] Serve `dist/` on localhost, or publish it in a separate HTTPS repository. Load TD-001 with no console errors or missing asset requests.
-- [ ] Orbit, pan, zoom, reset and each model-coordinate orientation. Check a narrow Android portrait screen and landscape layout; verify controls do not overflow horizontally.
-- [ ] Rotate at slow/fast speeds in both directions. Verify center stability and constant orthographic framing; expect natural silhouette changes. Pause/resume and hide/restore the browser tab.
-- [ ] Try all five light presets. Sweep azimuth through 360° and elevation from 0° to 90°, in original and matte display. Confirm light is world-fixed and the opposing light illuminates the other side.
-- [ ] Place a marker, edit its text, rotate it behind the specimen, rotate back, remove it. Place while raking is active. Confirm numbering/text and occlusion behavior.
-- [ ] Measure two points, orbit, and confirm distance unchanged. Add a verified calibration source/factor; confirm converted mm. Clear calibration to return to model units.
-- [ ] Export a record, reload, confirm local persistence. Import the exported file; confirm replacement prompt. Try wrong-hash and malformed JSON; ensure current data remains intact.
-- [ ] Open B with a second scan (or TD-001 for a controlled same-file check). Test linked orbit, zoom, rotation and reset. Unlink, manipulate independently, then relink. Confirm identical-file notebook state is shared.
-- [ ] Enter/update each record field and save. Verify supporting catalog image display and a broken image path message.
-- [ ] Open a valid local GLB. Confirm no upload requests. Try an OBJ, corrupted GLB, nonexistent catalog model, compressed GLB and empty mesh; expect clear errors and retention of previous valid scan.
-- [ ] Rapidly select files during loading; ensure the latest selected scan wins. Switch repeated large models and watch GPU memory. Test two large scans on the modest target hardware.
-- [ ] Enter/exit fullscreen; use rotation/orientation/light controls there. Check keyboard focus, accessible labels, and readable touch targets.
-- [ ] Clear browser storage only after exporting notes; import restores them against the identical GLB.
-- [ ] Deploy under a GitHub Pages repository subpath and confirm relative assets, catalog, GLB and JSON export work over HTTPS.
+1. Load the gallery and confirm the default TD-001 rotates, its calibration appears, and the catalog matches `public/specimens.json`. Check for request and rendering errors.
+2. Pause, orbit, zoom, fit, and resume. Check portrait and landscape sizes. Switch to both raking lights and verify the paired PNG uses identical framing.
+3. Open Compare, choose a second specimen, and try linked and independent motion. Return to one view. Confirm labels and section controls follow the active view.
+4. In a test browser profile, save a view and a marker, reload, and export the record. Check that import rejects an unrelated fingerprint. Preserve existing notes when testing.
+5. Open a local GLB. Confirm a failed load leaves the displayed scan intact.
 
-## Release status
+## Deployment checks
 
-Runnable implementation and deployable static build, with automated geometry/data validation complete. Real-device GPU/touch acceptance is pending. Production was not changed or deployed.
+Verify the Actions run for the release commit. Fetch the published root and compare its script and stylesheet paths with the clean build. Confirm the catalog and scan requests work from the GitHub Pages origin. Check `drift.html`, `compare.html`, and `diagnostics/td-007.html` separately. The development proxy is absent on Pages.
