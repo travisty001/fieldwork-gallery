@@ -1,0 +1,96 @@
+{
+  "schema": "fieldwork.record.v1",
+  "fingerprint": "719a722fe1ffa06d2a9491a154903e557b4df0963e512e97edb471a75c389c1f",
+  "markers": [
+    {
+      "position": [
+        -0.04377088931804974,
+        0.04073810961936564,
+        -0.05586871620455349
+      ],
+      "label": "A · Inside the side notch",
+      "note": "The inner edge of the notch curves into a rounded return. It is visible from both broad faces and persists in the silhouette.",
+      "id": "21adf20b-cf30-4dc1-ad0e-9e533d067bb1"
+    },
+    {
+      "position": [
+        -0.07652519097660493,
+        0.04643910093695791,
+        -0.024602424998182194
+      ],
+      "label": "B · Short lip below the notch",
+      "note": "Just below the inward turn, the edge projects as a short lip. A tilt makes it overlap the farther edge, explaining why the notch nearly disappears in profile.",
+      "id": "8c36127e-daa3-4202-a514-048dc50d4dbc"
+    },
+    {
+      "position": [
+        0.009208215304467884,
+        0.02061221829408899,
+        0.04120517304027365
+      ],
+      "label": "C · Branch in the long crease",
+      "note": "In Bottom, a short, sharp diagonal groove meets the wider, shallower curved line. The narrow groove changes much more abruptly in normals.",
+      "id": "dcef5974-2bec-4bc5-83a4-de6aa8000ff6"
+    },
+    {
+      "position": [
+        0.0823370204296248,
+        0.0025588649543161236,
+        0.020365421658914133
+      ],
+      "label": "D · Far side of the bend",
+      "note": "Farther across the underside the broad trough bends toward the perimeter. A second narrow line approaches it from the right. The main bend remains in matte.",
+      "id": "ab790520-1d4f-4790-bc86-339414e95348"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "6ee0590b-1fba-4f26-aeab-4d0c702833c0",
+      "a": [
+        -0.04377088931804974,
+        0.04073810961936564,
+        -0.05586871620455349
+      ],
+      "b": [
+        -0.07652519097660493,
+        0.04643910093695791,
+        -0.024602424998182194
+      ]
+    },
+    {
+      "id": "8f77648e-e964-49a2-9273-7eb807e99fd4",
+      "a": [
+        0.009208215304467884,
+        0.02061221829408899,
+        0.04120517304027365
+      ],
+      "b": [
+        0.0823370204296248,
+        0.0025588649543161236,
+        0.020365421658914133
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "QA-approved surface scan; not assigned to a comparison group.",
+    "provenance": "",
+    "acquisition": "",
+    "measurements": "Longest axis · 15 in (381 mm)",
+    "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved.",
+    "observations": "A deep notch in a thin, curved form\n\nThe side notch is easy to miss in profile. From Top and Bottom it cuts deeply into one edge. A branching crease crosses the underside on the opposite side of the bend.\n\nA · Inside the side notch — The inner edge of the notch curves into a rounded return. It is visible from both broad faces and persists in the silhouette.\n\nB · Short lip below the notch — Just below the inward turn, the edge projects as a short lip. A tilt makes it overlap the farther edge, explaining why the notch nearly disappears in profile.\n\nC · Branch in the long crease — In Bottom, a short, sharp diagonal groove meets the wider, shallower curved line. The narrow groove changes much more abruptly in normals.\n\nD · Far side of the bend — Farther across the underside the broad trough bends toward the perimeter. A second narrow line approaches it from the right. The main bend remains in matte.\n\nStraight chords between picked points · A–B   47.0 mm  /  C–D   80.5 mm. Approximate lengths use the owner’s reported maximum span.\n\nCompared with TD-004 · The deep inward turn is clearest on a broad face. On 300head2 the gap is between projecting ledges at two heights, visible in profile. These are different geometric arrangements.\n\nFieldwork Studio · 25 Dec 2026 · 188,273 vertices · 362,314 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.\n\nhttps://travisty001.github.io/fieldwork-gallery/study/#TD-008",
+    "uncertainty": "The outline and broad bend are more reliable guides than the fine dark streaks on the underside. Some streaks terminate at tiny point-like features. Check those areas on the object before interpreting cracks, sutures or attachment sites."
+  },
+  "mmPerUnit": 1030.61672017156,
+  "scaleSource": "Owner measurement · Longest axis · 15 in (381 mm) · maximum vertex distance",
+  "poses": {
+    "oblique": [
+      0.19747943825548184,
+      -0.3738389872186709,
+      -0.0817986616152408,
+      0.9025271530871374
+    ]
+  },
+  "specimenId": "TD-008",
+  "coordinateSystem": "Original GLB scene coordinates, before display centering and rotation",
+  "exportedAt": "2026-12-26T03:59:09.437Z"
+}

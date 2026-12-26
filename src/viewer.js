@@ -232,6 +232,7 @@ export class SpecimenView {
     return true;
   }
   clear() {
+    this.studyMarker = null;
     this.surfaceMode = null;
     this.labelNodes = [];
     this.section = null;
@@ -402,6 +403,14 @@ export class SpecimenView {
     this.overlay.clear();
     this.labels.replaceChildren();
     this.labelNodes = [];
+    if (this.studyMarker) {
+      const marker = this.studyMarker;
+      const el = document.createElement('span');
+      el.className = 'point-label study-pin';
+      el.textContent = marker.label;
+      this.labels.append(el);
+      this.labelNodes.push({ el, marker, position: vec(marker.position) });
+    }
     for (const [i, m] of this.record.markers.entries()) {
       const el = document.createElement('button');
       el.className = 'point-label';

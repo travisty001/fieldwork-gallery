@@ -22,6 +22,10 @@
         </svg>
         <span>Fieldwork</span>
       </h1>
+      <a class="button" id="study-link" href="./study/" aria-label="Diagnostic plates and clips">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+        Plates
+      </a>
       <label class="check link-check"><input id="linked" type="checkbox" checked>Link views</label>
       <button id="compare" aria-pressed="false" title="Compare two specimens" aria-label="Compare">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="8" height="16" rx="1.5"/></svg>
@@ -157,6 +161,10 @@
             <select id="active"><option value="0">A — primary</option><option value="1" disabled>B — comparison</option></select>
           </label>
           <h3 id="record-title">Specimen record</h3>
+          <details id="study-notes" hidden>
+            <summary>Published study · Clips and landmarks</summary>
+            <div id="study-body"></div>
+          </details>
           <button id="plate" title="Save the active view with visible markup">Save annotated PNG</button>
           <p id="notice" role="status">Notes stay in this browser. Export JSON for a portable copy.</p>
           <h3>Measurements</h3>

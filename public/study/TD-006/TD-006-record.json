@@ -1,0 +1,96 @@
+{
+  "schema": "fieldwork.record.v1",
+  "fingerprint": "7f0aebd78c2e45423319f8cd39580fd27d781a6dad240ec0c15a9ea6fb7d46f0",
+  "markers": [
+    {
+      "position": [
+        0.04360753138747504,
+        -0.05030258297306497,
+        0.16196496607088368
+      ],
+      "label": "A · Oval at the narrow end",
+      "note": "The oval has a sharply defined upper lip and a sloping floor in the scan. The surrounding granular surface continues around its edge. Removing the texture reduces the dark contrast but leaves the depression visible.",
+      "id": "f10b17fd-6eed-4d8f-b161-710314309961"
+    },
+    {
+      "position": [
+        0.04245894164905509,
+        -0.0705950611078777,
+        0.17608387449763485
+      ],
+      "label": "B · Lower shelf",
+      "note": "Below the oval a low shelf tracks toward the outer end. Its shadow changes sides under low light. The strip between the shelf and the oval stays raised.",
+      "id": "670a9424-97b1-4b16-b436-4a7465a76203"
+    },
+    {
+      "position": [
+        -0.03474282339963007,
+        -0.034037161774340845,
+        0.11119178210904207
+      ],
+      "label": "C · Near edge of the broad body",
+      "note": "From above, a transverse step runs across the junction. A short triangular rise interrupts the step on the left. The boundary is easiest to follow where the silhouette narrows.",
+      "id": "7602a217-eda5-42f5-b7d0-2854763cd458"
+    },
+    {
+      "position": [
+        0.012040005783912774,
+        -0.021888566264033127,
+        0.14182319937820625
+      ],
+      "label": "D · Small projecting lobe",
+      "note": "The smaller lobe has a rounded central mound and a rough fringe. Several contrasting grains cross its surface. The most conspicuous color spots do not all have a matching depression.",
+      "id": "e1cdd901-2626-4c85-8a95-cb229a00db5c"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "e442b11f-94bc-44a2-9ae4-19b7430e2c8a",
+      "a": [
+        0.04360753138747504,
+        -0.05030258297306497,
+        0.16196496607088368
+      ],
+      "b": [
+        0.04245894164905509,
+        -0.0705950611078777,
+        0.17608387449763485
+      ]
+    },
+    {
+      "id": "f393dc2f-2f2e-4264-ae33-23b862834ed0",
+      "a": [
+        -0.03474282339963007,
+        -0.034037161774340845,
+        0.11119178210904207
+      ],
+      "b": [
+        0.012040005783912774,
+        -0.021888566264033127,
+        0.14182319937820625
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "3D surface scan from the Travis Downing collection.",
+    "provenance": "",
+    "acquisition": "",
+    "measurements": "",
+    "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved.",
+    "observations": "An oval recess above a lower shelf\n\nThe dark oval near the right end in Front remains a hollow in neutral matte. In Top, a smaller lobe projects past a narrow, uneven junction with the broader surface.\n\nA · Oval at the narrow end — The oval has a sharply defined upper lip and a sloping floor in the scan. The surrounding granular surface continues around its edge. Removing the texture reduces the dark contrast but leaves the depression visible.\n\nB · Lower shelf — Below the oval a low shelf tracks toward the outer end. Its shadow changes sides under low light. The strip between the shelf and the oval stays raised.\n\nC · Near edge of the broad body — From above, a transverse step runs across the junction. A short triangular rise interrupts the step on the left. The boundary is easiest to follow where the silhouette narrows.\n\nD · Small projecting lobe — The smaller lobe has a rounded central mound and a rough fringe. Several contrasting grains cross its surface. The most conspicuous color spots do not all have a matching depression.\n\nStraight chords between picked points · A–B   0.02475 model units  /  C–D   0.05722 model units. No physical calibration. Values are in model units.\n\nCompared with TD-007 · Turtlemorter shows an oval above a shelf in Front. MacDaddy presents two adjacent hollows near the tip in Top. Comparing their visible rims does not establish that the structures correspond.\n\nFieldwork Studio · 25 Dec 2026 · 375,125 vertices · 688,371 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.\n\nhttps://travisty001.github.io/fieldwork-gallery/study/#TD-006",
+    "uncertainty": "A and B give a repeatable way to orient the end proposed as a snout. They do not show a paired nasal passage. The junction at C does not establish a head and shell. The physical scale is unknown. Record a measured span between identifiable endpoints before comparing size."
+  },
+  "mmPerUnit": null,
+  "scaleSource": "",
+  "poses": {
+    "oblique": [
+      0.19747943825548184,
+      -0.3738389872186709,
+      -0.0817986616152408,
+      0.9025271530871374
+    ]
+  },
+  "specimenId": "TD-006",
+  "coordinateSystem": "Original GLB scene coordinates, before display centering and rotation",
+  "exportedAt": "2026-12-26T03:58:46.448Z"
+}

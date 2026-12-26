@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>Diagnostic plates · Fieldwork</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 7Q21 0 28 12T17 29T7 7M10 12Q21 5 23 14T15 24T10 12' fill='none' stroke='%23ffdc88' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="plates.css">
+</head>
+<body>
+<header><div class="wide top"><a href="../" class="brand" aria-label="Back to Fieldwork">
+<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 8C12 5 22 1 27 5s8 15 5 20-13 10-19 7S-2 15 7 8Z"/><path d="M10 11C14 8 21 5 25 8s6 12 3 15-9 8-14 5S3 15 10 11Z"/><path d="M13 14C17 11 22 10 23 14s1 7-3 9-11-5-7-9Z"/></svg>Fieldwork</a><span class="divider">/</span><span class="label">Diagnostic plates</span>
+<a class="film" id="tour" href="../"><span aria-hidden="true">▶</span> Full tour <small>4:36</small></a>
+</div></header>
+<main class="wide">
+<nav aria-label="Specimens" id="shelf"></nav>
+<label class="selector" for="model">Specimen<select id="model"></select></label>
+<div id="error" role="status">Opening the collection…</div>
+<div id="page" hidden>
+<div class="heading">
+<div><div class="eyebrow" id="serial"></div><h1 id="title"></h1></div>
+<div class="utilities"><a href="../" id="live">Open in 3D ↗</a><button id="jump">View plates ↓</button></div>
+</div>
+<div class="theater" id="theater">
+<div class="screen">
+<video id="film" playsinline controls preload="none" muted aria-label="Specimen tour" aria-describedby="caption"></video>
+<div id="caption" class="caption" aria-live="polite"></div>
+</div>
+<div class="queue">
+<div class="queuehead"><span class="eyebrow">Seven clips</span><label><input type="checkbox" id="advance" checked> Play next</label></div>
+<div id="clips"></div>
+<a id="direct" class="direct">Open current MP4 ↗</a></div>
+</div>
+<section class="reading" id="findings">
+<div><div class="eyebrow">Field notes</div><h2 id="headline"></h2><p id="lead"></p></div>
+<div class="numbers"><h3>Point-to-point distances</h3><div id="chords"></div><p id="warning"></p></div>
+</section>
+<section id="landmarks"><div class="sectiontitle"><h2>Surface landmarks</h2><span>Each close-up centers on its lettered point.</span></div><div id="marks"></div></section>
+<aside class="limits"><h3>Interpretation limits</h3><p id="limits"></p><p id="extra"></p></aside>
+<section id="plates"><div class="sectiontitle"><h2>Diagnostic plates</h2><span>Open any view to inspect it at full resolution.</span></div>
+<div id="tabs" role="group" aria-label="Plate sets"></div>
+<div id="context"></div><div id="grid"></div>
+</section>
+<section class="access">
+<div><h2>Study files</h2><p id="downloads"></p></div>
+<div><h3>Examination record</h3><p id="method"></p><p id="source"></p></div>
+</section>
+<div class="end"><a href="../" id="bench">Fieldwork Notes ↗</a><button id="next"></button></div>
+</div>
+</main>
+<footer class="wide">Travis Downing collection &nbsp; / &nbsp; Surface observations &nbsp; / &nbsp; 25 Dec 2026</footer>
+<dialog id="lightbox" aria-label="Plate viewer">
+<div class="dialogbar"><strong id="lightTitle"></strong><button id="close" aria-label="Close image">✕</button></div>
+<div class="zoomstage" id="stage"><img id="large" alt=""></div>
+<div class="dialogbar"><button id="prevImg">← Previous</button><button id="zoom">Zoom in</button><a id="original" target="_blank" rel="noopener">Original ↗</a><button id="nextImg">Next →</button></div>
+</dialog>
+<script type="module" src="plates.js"></script>
+</body></html>

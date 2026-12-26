@@ -1,0 +1,96 @@
+{
+  "schema": "fieldwork.record.v1",
+  "fingerprint": "5274e99fa139fcbcef00096878462dad5d794ad9345d1a4d69d9cd5bb4ab2591",
+  "markers": [
+    {
+      "position": [
+        0.11675586144484146,
+        0.08115693194872949,
+        0.03585588363656501
+      ],
+      "label": "A · Blunt inset block",
+      "note": "The blunt, roughly rectangular area is set inside a U-shaped border. The border remains in neutral matte even though the strong brown contrast disappears.",
+      "id": "fcd09453-2ce0-461b-826b-f2ec14043dc1"
+    },
+    {
+      "position": [
+        0.1150304912938504,
+        0.07670619798254406,
+        0.007863476237960873
+      ],
+      "label": "B · Steep adjoining face",
+      "note": "The surface rises along a steep diagonal face just beyond A. The change in slope is easier to separate from the color boundary in matcap.",
+      "id": "ea2263c4-d79d-4b64-8132-759103cb3556"
+    },
+    {
+      "position": [
+        0.025887288437860926,
+        0.06408380975484604,
+        0.07865311276583231
+      ],
+      "label": "C · Upright slot",
+      "note": "A narrow, almost upright slot reaches a small change in the bottom edge. The slot widens unevenly toward its upper end.",
+      "id": "40f3b345-5a9a-463e-a9cb-4b7df00a5c26"
+    },
+    {
+      "position": [
+        0.08312730032657997,
+        0.07712446224307878,
+        0.07270736120808785
+      ],
+      "label": "D · Sloping notch",
+      "note": "The second break slopes toward the first but ends higher. Its dark streak is longer in texture than the sharpest part of the geometric notch.",
+      "id": "0e2ba3d3-dffc-4792-a8ff-36451ecfa148"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "df2ea2b1-3437-427f-a88f-691ec7e4187c",
+      "a": [
+        0.11675586144484146,
+        0.08115693194872949,
+        0.03585588363656501
+      ],
+      "b": [
+        0.1150304912938504,
+        0.07670619798254406,
+        0.007863476237960873
+      ]
+    },
+    {
+      "id": "cd33a3c9-8db6-4303-83d5-db7d036fe20a",
+      "a": [
+        0.025887288437860926,
+        0.06408380975484604,
+        0.07865311276583231
+      ],
+      "b": [
+        0.08312730032657997,
+        0.07712446224307878,
+        0.07270736120808785
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "",
+    "provenance": "",
+    "acquisition": "",
+    "measurements": "Longest axis · 10 in (254 mm)",
+    "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved.",
+    "observations": "A squared recess and a tapering profile\n\nFollow the outline from its low end toward the steep face. A block-like patch on the Right view has a curved lower border and a steep wall beside it. Two breaks interrupt the adjacent Front view.\n\nA · Blunt inset block — The blunt, roughly rectangular area is set inside a U-shaped border. The border remains in neutral matte even though the strong brown contrast disappears.\n\nB · Steep adjoining face — The surface rises along a steep diagonal face just beyond A. The change in slope is easier to separate from the color boundary in matcap.\n\nC · Upright slot — A narrow, almost upright slot reaches a small change in the bottom edge. The slot widens unevenly toward its upper end.\n\nD · Sloping notch — The second break slopes toward the first but ends higher. Its dark streak is longer in texture than the sharpest part of the geometric notch.\n\nStraight chords between picked points · A–B   24.6 mm  /  C–D   51.1 mm. Approximate lengths use the owner’s reported maximum span.\n\nCompared with TD-001 · The long horizontal lip on TD-001 contrasts with the short, steep breaks here. Match the slopes before testing whether any pair of features is comparable.\n\nFieldwork Studio · 25 Dec 2026 · 394,319 vertices · 742,175 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.\n\nhttps://travisty001.github.io/fieldwork-gallery/study/#TD-005",
+    "uncertainty": "The wedge profile is robust. The colored bands do not consistently map onto changes in relief. Thin projections and streaks on the underside may come from the scan setup. The data do not establish a beak or a suture."
+  },
+  "mmPerUnit": 866.358488997634,
+  "scaleSource": "Owner measurement · Longest axis · 10 in (254 mm) · maximum vertex distance",
+  "poses": {
+    "oblique": [
+      0.19747943825548184,
+      -0.3738389872186709,
+      -0.0817986616152408,
+      0.9025271530871374
+    ]
+  },
+  "specimenId": "TD-005",
+  "coordinateSystem": "Original GLB scene coordinates, before display centering and rotation",
+  "exportedAt": "2026-12-26T03:58:34.563Z"
+}

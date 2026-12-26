@@ -1,0 +1,96 @@
+{
+  "schema": "fieldwork.record.v1",
+  "fingerprint": "aea3ae98af70fd60f1ca07422c97e87418fa7d87cb818d29ea206f4d6c4927c7",
+  "markers": [
+    {
+      "position": [
+        0.00019717983492492647,
+        0.003158630553257189,
+        0.0013682296626902348
+      ],
+      "label": "A · Pit in the raised lobe",
+      "note": "The elongated pocket has an abrupt left wall and a more gradual opposite side. The upper part stays recessed in matte after the brown shadow disappears.",
+      "id": "c4957531-821a-48d7-b6c6-d1e209c79f7b"
+    },
+    {
+      "position": [
+        0.002988449454750172,
+        0.0024574136976539766,
+        -0.0000246337504269114
+      ],
+      "label": "B · Descending groove",
+      "note": "A narrow groove descends beside the raised area and bends across a short horizontal step. The groove and pocket have separate margins at this angle.",
+      "id": "4a38a9af-dc4a-43a9-b651-05cf80b54ab7"
+    },
+    {
+      "position": [
+        0.003453237099340662,
+        0.0009461573869360163,
+        -0.0006931313199824646
+      ],
+      "label": "C · Shelf above the cleft",
+      "note": "Right shows two uneven shelves framing a long cleft. The upper lip projects over the gap. Opposing low light changes which wall is easiest to follow.",
+      "id": "c63f7183-5875-45b9-9653-b7dc6f74e2f5"
+    },
+    {
+      "position": [
+        0.0015392787417943233,
+        -0.0019185426860789424,
+        0.0003481697497589552
+      ],
+      "label": "D · Flat patch on the underside",
+      "note": "The underside contains a very flat, roughly polygonal field bordered by rougher relief. Fine lines converge across it. The catalog also documents a photo-projected texture graft.",
+      "id": "74cc3058-e6d0-4852-9d43-9ad2567cdd46"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "722a8d06-1806-4a46-9f50-969cbc52b044",
+      "a": [
+        0.00019717983492492647,
+        0.003158630553257189,
+        0.0013682296626902348
+      ],
+      "b": [
+        0.002988449454750172,
+        0.0024574136976539766,
+        -0.0000246337504269114
+      ]
+    },
+    {
+      "id": "840bce1f-7410-4b2f-99e0-0c8f900f24dd",
+      "a": [
+        0.002988449454750172,
+        0.0024574136976539766,
+        -0.0000246337504269114
+      ],
+      "b": [
+        0.003453237099340662,
+        0.0009461573869360163,
+        -0.0006931313199824646
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Research surface scan, cleaned and texture-rebaked.",
+    "provenance": "",
+    "acquisition": "",
+    "measurements": "Longest axis · 10 in (254 mm)",
+    "scan": "8K base color refined with local brightness limits. Mesh, UVs, transforms and normal map preserved. Includes a photo-projected graft.",
+    "observations": "A deep pocket above overlapping shelves\n\nStart in the three-quarter view. A steep-sided pocket cuts into a rounded rise. Turn to Right to separate the two ledges below it, then check the unusually flat area underneath.\n\nA · Pit in the raised lobe — The elongated pocket has an abrupt left wall and a more gradual opposite side. The upper part stays recessed in matte after the brown shadow disappears.\n\nB · Descending groove — A narrow groove descends beside the raised area and bends across a short horizontal step. The groove and pocket have separate margins at this angle.\n\nC · Shelf above the cleft — Right shows two uneven shelves framing a long cleft. The upper lip projects over the gap. Opposing low light changes which wall is easiest to follow.\n\nD · Flat patch on the underside — The underside contains a very flat, roughly polygonal field bordered by rougher relief. Fine lines converge across it. The catalog also documents a photo-projected texture graft.\n\nStraight chords between picked points · A–B   55.3 mm  /  B–C   29.7 mm. Approximate lengths use the owner’s reported maximum span.\n\nCompared with TD-008 · In side view 300head2 has overlapping projections at two heights. Bowser has a single thin, gently bent outline. Its conspicuous notch is easiest to see from above.\n\nFieldwork Studio · 25 Dec 2026 · 519,010 vertices · 473,896 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.\n\nhttps://travisty001.github.io/fieldwork-gallery/study/#TD-004",
+    "uncertainty": "Exclude D from shape comparisons until the original capture and repair history can be checked. The catalog does not map the graft boundary, so its exact overlap with D is unresolved. A cleft between shelves cannot establish articulation."
+  },
+  "mmPerUnit": 17280.057028605857,
+  "scaleSource": "Owner measurement · Longest axis · 10 in (254 mm) · maximum vertex distance",
+  "poses": {
+    "oblique": [
+      0.19747943825548184,
+      -0.3738389872186709,
+      -0.0817986616152408,
+      0.9025271530871374
+    ]
+  },
+  "specimenId": "TD-004",
+  "coordinateSystem": "Original GLB scene coordinates, before display centering and rotation",
+  "exportedAt": "2026-12-26T03:58:22.318Z"
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "fieldwork.record.v1",
+  "fingerprint": "d79cb1a1ff5c2695a6d29d93481d787489cccfa4ab3eca2e3041539d1c10e33d",
+  "markers": [
+    {
+      "position": [
+        -0.053651710077654076,
+        0.11176443694566617,
+        0.29746983633020274
+      ],
+      "label": "A · Under the upper ledge",
+      "note": "The left pocket has an angular roof and a short, steeper right wall. In the oblique view its opening appears rounder as the projecting lip moves across it.",
+      "id": "da2839cc-4758-4b69-85aa-8eea45c205a8"
+    },
+    {
+      "position": [
+        -0.0056989597961420654,
+        0.11842139284616426,
+        0.2520541640391599
+      ],
+      "label": "B · Shorter neighboring recess",
+      "note": "The next pocket is shorter in front view and sits slightly higher. A sloping bridge separates it from A. The visible dark areas change size more than the bridge does.",
+      "id": "b456991f-3632-4b22-b729-843574dcee31"
+    },
+    {
+      "position": [
+        -0.037526547100420596,
+        0.1208561229445162,
+        0.11848039372613761
+      ],
+      "label": "C · Round mark on the broad face",
+      "note": "Top shows a small rounded mark next to a diagonal step. The two rakes reverse the bright and dark edges around the mark. A dark ring alone would have been a weak guide.",
+      "id": "7f42dc92-d1d4-44aa-9216-7c42f4614caf"
+    },
+    {
+      "position": [
+        0.048091637858415304,
+        0.10818102807405283,
+        0.2406653690116609
+      ],
+      "label": "D · Lower edge of the step",
+      "note": "A curved break at the lower edge of the broad face leads into several angular facets. The margin is less regular here than along the ledge above A and B.",
+      "id": "a3d651f6-231d-4836-878e-2b378f84ab73"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "9e7d908f-2cb1-43d8-b62c-f3485212ad36",
+      "a": [
+        -0.053651710077654076,
+        0.11176443694566617,
+        0.29746983633020274
+      ],
+      "b": [
+        -0.0056989597961420654,
+        0.11842139284616426,
+        0.2520541640391599
+      ]
+    },
+    {
+      "id": "e63a63bd-96c9-436a-8740-b65cac747b5c",
+      "a": [
+        -0.037526547100420596,
+        0.1208561229445162,
+        0.11848039372613761
+      ],
+      "b": [
+        0.048091637858415304,
+        0.10818102807405283,
+        0.2406653690116609
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "3D surface scan from the Travis Downing collection.",
+    "provenance": "Kansas collection context; specimen-specific locality not supplied.",
+    "acquisition": "Not supplied",
+    "measurements": "Longest axis · 7.25 in (184.15 mm)",
+    "scan": "8K base color refined with local brightness limits. Original mesh, UVs, transforms and normal map preserved.",
+    "observations": "Two pockets beneath a thin ledge\n\nLook along the upper edge in Front. Two dark pockets keep their outlines when the scan color is removed. The longer horizontal split runs lower down, on a different level.\n\nA · Under the upper ledge — The left pocket has an angular roof and a short, steeper right wall. In the oblique view its opening appears rounder as the projecting lip moves across it.\n\nB · Shorter neighboring recess — The next pocket is shorter in front view and sits slightly higher. A sloping bridge separates it from A. The visible dark areas change size more than the bridge does.\n\nC · Round mark on the broad face — Top shows a small rounded mark next to a diagonal step. The two rakes reverse the bright and dark edges around the mark. A dark ring alone would have been a weak guide.\n\nD · Lower edge of the step — A curved break at the lower edge of the broad face leads into several angular facets. The margin is less regular here than along the ledge above A and B.\n\nStraight chords between picked points · A–B   34.8 mm  /  C–D   78.4 mm. Approximate lengths use the owner’s reported maximum span.\n\nCompared with TD-005 · TD-001 has a long, nearly horizontal step. Bestscanembedded rises more steeply toward one end, and its most conspicuous slot crosses the margin. The breaks point in different directions in these views.\n\nFieldwork Studio · 25 Dec 2026 · 461,918 vertices · 848,197 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.\n\nhttps://travisty001.github.io/fieldwork-gallery/study/#TD-001",
+    "uncertainty": "The edge is layered in profile. The split alone cannot establish a jaw joint or a contact between separate bones. Small pin-like projections below the underside and sharp changes in recorded color make poor landmarks. Compare the edge directly under side light."
+  },
+  "mmPerUnit": 523.7149358080572,
+  "scaleSource": "Owner measurement · Longest axis · 7.25 in (184.15 mm) · maximum vertex distance",
+  "poses": {
+    "oblique": [
+      0.19747943825548184,
+      -0.3738389872186709,
+      -0.0817986616152408,
+      0.9025271530871374
+    ]
+  },
+  "specimenId": "TD-001",
+  "coordinateSystem": "Original GLB scene coordinates, before display centering and rotation",
+  "exportedAt": "2026-12-26T03:58:01.891Z"
+}

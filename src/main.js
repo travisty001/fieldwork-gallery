@@ -3,6 +3,8 @@ import { formatLength, SpecimenView } from './viewer.js';
 import { plate, cleanPNG, rakePair } from './plate.js';
 import { installPlates } from './poses.js';
 import './style.css';
+import './study.css';
+import { initialSpecimen, studyNotes } from './study-notes.js';
 import { syncSection, installTools } from './inspection.js';
 import { installLighting } from './lighting.js';
 
@@ -603,9 +605,27 @@ function empty(host, text) {
   p.textContent = text;
   host.append(p);
 }
+function focusStudy(v, mark) {
+  if (v !== current() || !v.root) return;
+  setTool('navigate');
+  pause(v);
+  if (v.cut?.on) $('cut').click();
+  v.resize();
+  v.reset();
+  v.pivot.quaternion.fromArray(mark.view).normalize();
+  const at = v.center.clone().fromArray(mark.position).sub(v.center).applyQuaternion(v.pivot.quaternion);
+  const eye = at.clone();
+  eye.z += v.radius * 0.89 / Math.min(1, v.camera.aspect);
+  v.restoreCamera(at.toArray(), eye.toArray());
+  v.studyMarker = { label: mark.key + ' · ' + mark.label, position: mark.position, note: mark.note };
+  v.rebuildOverlays();
+  updateRotation();
+  notice('Published landmark ' + mark.key + ' · Fit or Reset for the whole scan.');
+}
 function renderRecord() {
   const v = current(),
     r = v?.record;
+  studyNotes(v, focusStudy);
   $('record-title').textContent = v?.entry
     ? [v.entry.title, v.entry.measurements].filter(Boolean).join(' · ')
     : 'Specimen record';
@@ -835,7 +855,8 @@ async function init() {
     setActive(0);
     toggleComparison(false);
     lighting.apply();
-    const entry = catalog.find((s) => s.id === defaultSpecimen) || catalog[0];
+    const startId = initialSpecimen(defaultSpecimen, catalog);
+    const entry = catalog.find((s) => s.id === startId) || catalog[0];
     if (entry) {
       v.select.value = entry.id;
       await loadCatalog(v, entry);

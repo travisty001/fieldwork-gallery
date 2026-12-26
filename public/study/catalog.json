@@ -1,0 +1,971 @@
+{
+  "models": [
+    {
+      "id": "TD-001",
+      "vertices": 461918,
+      "faces": 848197,
+      "fingerprint": "d79cb1a1ff5c2695a6d29d93481d787489cccfa4ab3eca2e3041539d1c10e33d",
+      "headline": "Two pockets beneath a thin ledge",
+      "lead": "Look along the upper edge in Front. Two dark pockets keep their outlines when the scan color is removed. The longer horizontal split runs lower down, on a different level.",
+      "findings": [
+        "The left pocket has an angular roof and a short, steeper right wall. In the oblique view its opening appears rounder as the projecting lip moves across it.",
+        "The next pocket is shorter in front view and sits slightly higher. A sloping bridge separates it from A. The visible dark areas change size more than the bridge does.",
+        "Top shows a small rounded mark next to a diagonal step. The two rakes reverse the bright and dark edges around the mark. A dark ring alone would have been a weak guide.",
+        "A curved break at the lower edge of the broad face leads into several angular facets. The margin is less regular here than along the ledge above A and B."
+      ],
+      "limits": "The edge is layered in profile. The split alone cannot establish a jaw joint or a contact between separate bones. Small pin-like projections below the underside and sharp changes in recorded color make poor landmarks. Compare the edge directly under side light.",
+      "outline": 0,
+      "compare": "TD-005",
+      "comparison": "TD-001 has a long, nearly horizontal step. Bestscanembedded rises more steeply toward one end, and its most conspicuous slot crosses the margin. The breaks point in different directions in these views.",
+      "chords": [
+        "A–B   34.8 mm",
+        "C–D   78.4 mm"
+      ],
+      "method": "Fieldwork Studio · 25 Dec 2026 · 461,918 vertices · 848,197 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.",
+      "trace": "Front",
+      "title": "TD-001",
+      "subject": "Front",
+      "scale": "Longest axis · 7.25 in (184.15 mm)",
+      "caution": "Distances join selected surface points. They depend on placement and the reported maximum span.",
+      "marks": [
+        {
+          "label": "Under the upper ledge",
+          "key": "A",
+          "position": [
+            -0.053651710077654076,
+            0.11176443694566617,
+            0.29746983633020274
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "The left pocket has an angular roof and a short, steeper right wall. In the oblique view its opening appears rounder as the projecting lip moves across it.",
+          "angle": "Front"
+        },
+        {
+          "label": "Shorter neighboring recess",
+          "key": "B",
+          "position": [
+            -0.0056989597961420654,
+            0.11842139284616426,
+            0.2520541640391599
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "The next pocket is shorter in front view and sits slightly higher. A sloping bridge separates it from A. The visible dark areas change size more than the bridge does.",
+          "angle": "Front"
+        },
+        {
+          "label": "Round mark on the broad face",
+          "key": "C",
+          "position": [
+            -0.037526547100420596,
+            0.1208561229445162,
+            0.11848039372613761
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "Top shows a small rounded mark next to a diagonal step. The two rakes reverse the bright and dark edges around the mark. A dark ring alone would have been a weak guide.",
+          "angle": "Top"
+        },
+        {
+          "label": "Lower edge of the step",
+          "key": "D",
+          "position": [
+            0.048091637858415304,
+            0.10818102807405283,
+            0.2406653690116609
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "A curved break at the lower edge of the broad face leads into several angular facets. The margin is less regular here than along the ledge above A and B.",
+          "angle": "Top"
+        }
+      ],
+      "extra": "The 8K loupe shows a difference in fine contrast between the original, legacy and current textures at atlas pixel 6073, 7406. All three share the same geometry.",
+      "orbit": [
+        "Stacked edges",
+        "Watch the thin lip at one end split into overlapping shelves."
+      ],
+      "clips": [
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/01-245dd55d342cde5a.mp4",
+          "sha256": "245dd55d342cde5a56e588130d1023ddfecd531f04e019787e8faf3bb77beea2",
+          "seconds": 12,
+          "size": 2509142,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-0-5a324ec73b9f.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/02-93684f19e40168fb.mp4",
+          "sha256": "93684f19e40168fb0ff5a9edc692e8027c1faffff11909528cf80ccaf7e9fd4a",
+          "seconds": 6,
+          "size": 1319319,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-1-e3084c1e8822.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/03-d4af7005c45c8bb4.mp4",
+          "sha256": "d4af7005c45c8bb4566ec103a410e508daeb25f4b7e552e2276396da6823d96a",
+          "seconds": 6,
+          "size": 1986844,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-2-f1128c418bca.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/04-bb8ed51a67e8e616.mp4",
+          "sha256": "bb8ed51a67e8e6165492228e7ae69faac04c4115794e29ce4a6c2968d1764a28",
+          "seconds": 6,
+          "size": 1876107,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-3-b49cb05b16ec.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/05-1f4de787fb9f63e5.mp4",
+          "sha256": "1f4de787fb9f63e5550348e73b716ffb9c26d67922385feb88119535861ac887",
+          "seconds": 6,
+          "size": 1022307,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-4-8f6bfe7f1738.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/06-44bd5c6bdca6da7e.mp4",
+          "sha256": "44bd5c6bdca6da7ea570351d511512075cf6d1b32c55d808060cb060ae3de47d",
+          "seconds": 5,
+          "size": 5789195,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-mesh-061f23e46a2b.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001/07-a7de4c12f4147062.mp4",
+          "sha256": "a7de4c12f41470627131436b8ec0b571448e4c04c423c4cd78ef5a683de0fb31",
+          "seconds": 5,
+          "size": 195104,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-6-94c59eb4038f.webm"
+        }
+      ],
+      "archive": {
+        "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-001-study-d76c6a950573.zip",
+        "sha256": "d76c6a9505737d36428bebfcbfaa81826bbc485cd588a55430bbe9d8ea136429",
+        "size": 37980181
+      }
+    },
+    {
+      "id": "TD-004",
+      "vertices": 519010,
+      "faces": 473896,
+      "fingerprint": "aea3ae98af70fd60f1ca07422c97e87418fa7d87cb818d29ea206f4d6c4927c7",
+      "headline": "A deep pocket above overlapping shelves",
+      "lead": "Start in the three-quarter view. A steep-sided pocket cuts into a rounded rise. Turn to Right to separate the two ledges below it, then check the unusually flat area underneath.",
+      "findings": [
+        "The elongated pocket has an abrupt left wall and a more gradual opposite side. The upper part stays recessed in matte after the brown shadow disappears.",
+        "A narrow groove descends beside the raised area and bends across a short horizontal step. The groove and pocket have separate margins at this angle.",
+        "Right shows two uneven shelves framing a long cleft. The upper lip projects over the gap. Opposing low light changes which wall is easiest to follow.",
+        "The underside contains a very flat, roughly polygonal field bordered by rougher relief. Fine lines converge across it. The catalog also documents a photo-projected texture graft."
+      ],
+      "limits": "Exclude D from shape comparisons until the original capture and repair history can be checked. The catalog does not map the graft boundary, so its exact overlap with D is unresolved. A cleft between shelves cannot establish articulation.",
+      "outline": 1,
+      "compare": "TD-008",
+      "comparison": "In side view 300head2 has overlapping projections at two heights. Bowser has a single thin, gently bent outline. Its conspicuous notch is easiest to see from above.",
+      "chords": [
+        "A–B   55.3 mm",
+        "B–C   29.7 mm"
+      ],
+      "method": "Fieldwork Studio · 25 Dec 2026 · 519,010 vertices · 473,896 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.",
+      "trace": "Right",
+      "title": "300head2",
+      "subject": "Three-quarter",
+      "scale": "Longest axis · 10 in (254 mm)",
+      "caution": "Distances join selected surface points. They depend on placement and the reported maximum span.",
+      "marks": [
+        {
+          "label": "Pit in the raised lobe",
+          "key": "A",
+          "position": [
+            0.00019717983492492647,
+            0.003158630553257189,
+            0.0013682296626902348
+          ],
+          "view": [
+            0.19747943825548184,
+            -0.3738389872186709,
+            -0.0817986616152408,
+            0.9025271530871374
+          ],
+          "note": "The elongated pocket has an abrupt left wall and a more gradual opposite side. The upper part stays recessed in matte after the brown shadow disappears.",
+          "angle": "Three-quarter"
+        },
+        {
+          "label": "Descending groove",
+          "key": "B",
+          "position": [
+            0.002988449454750172,
+            0.0024574136976539766,
+            -2.46337504269114e-05
+          ],
+          "view": [
+            0.19747943825548184,
+            -0.3738389872186709,
+            -0.0817986616152408,
+            0.9025271530871374
+          ],
+          "note": "A narrow groove descends beside the raised area and bends across a short horizontal step. The groove and pocket have separate margins at this angle.",
+          "angle": "Three-quarter"
+        },
+        {
+          "label": "Shelf above the cleft",
+          "key": "C",
+          "position": [
+            0.003453237099340662,
+            0.0009461573869360163,
+            -0.0006931313199824646
+          ],
+          "view": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "note": "Right shows two uneven shelves framing a long cleft. The upper lip projects over the gap. Opposing low light changes which wall is easiest to follow.",
+          "angle": "Right"
+        },
+        {
+          "label": "Flat patch on the underside",
+          "key": "D",
+          "position": [
+            0.0015392787417943233,
+            -0.0019185426860789424,
+            0.0003481697497589552
+          ],
+          "view": [
+            -0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The underside contains a very flat, roughly polygonal field bordered by rougher relief. Fine lines converge across it. The catalog also documents a photo-projected texture graft.",
+          "angle": "Bottom"
+        }
+      ],
+      "extra": "The second chord runs from B to C. The flat patch at D is deliberately excluded from the measurements.",
+      "orbit": [
+        "Two unequal shelves",
+        "Look for the upper projection extending beyond the lower mass."
+      ],
+      "clips": [
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/01-86997f600a9584c4.mp4",
+          "sha256": "86997f600a9584c44b48729b4cbb1e2245273f707b400ddb39f46b1af173b137",
+          "seconds": 12,
+          "size": 1758574,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-0-fb8d268b1159.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/02-c98b1bc78b17cd25.mp4",
+          "sha256": "c98b1bc78b17cd2546040273c406de3f9fba911c53f2bd410d42d589fb3e3025",
+          "seconds": 6,
+          "size": 890449,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-1-dade2132cfa7.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/03-f29369697177f8ed.mp4",
+          "sha256": "f29369697177f8edaafdfb8096a654ec3401ef5ed7c11605692d87a6213cb931",
+          "seconds": 6,
+          "size": 1203756,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-2-c168c76f5d28.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/04-7ab6d8a34500c842.mp4",
+          "sha256": "7ab6d8a34500c84283a80a383f696091117fde50806e199c2530a77827d804de",
+          "seconds": 6,
+          "size": 1746918,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-3-da0b3f90f045.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/05-bafa8d583ceb8789.mp4",
+          "sha256": "bafa8d583ceb87891f00514cf9220deca6b4567fb28ec84012917660f9474c86",
+          "seconds": 6,
+          "size": 958667,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-4-261163405f2a.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/06-54760b5b4c50c77e.mp4",
+          "sha256": "54760b5b4c50c77ec788629700234897dc8a16d2698ab333d2f19af39b6e16ca",
+          "seconds": 5,
+          "size": 4815491,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-mesh-01b1c3171992.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004/07-8962cffecf4f6d42.mp4",
+          "sha256": "8962cffecf4f6d42de43e2fd08673e6d42dd975c2d3838a09de4a810bed357dd",
+          "seconds": 5,
+          "size": 135180,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-6-1ae4ad086495.webm"
+        }
+      ],
+      "archive": {
+        "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-004-study-88f4ad6e9336.zip",
+        "sha256": "88f4ad6e93361ab8a9817541754672eb530f1543c94c9ef543d0d5b52cbcd8d8",
+        "size": 33277416
+      }
+    },
+    {
+      "id": "TD-005",
+      "vertices": 394319,
+      "faces": 742175,
+      "fingerprint": "5274e99fa139fcbcef00096878462dad5d794ad9345d1a4d69d9cd5bb4ab2591",
+      "headline": "A squared recess and a tapering profile",
+      "lead": "Follow the outline from its low end toward the steep face. A block-like patch on the Right view has a curved lower border and a steep wall beside it. Two breaks interrupt the adjacent Front view.",
+      "findings": [
+        "The blunt, roughly rectangular area is set inside a U-shaped border. The border remains in neutral matte even though the strong brown contrast disappears.",
+        "The surface rises along a steep diagonal face just beyond A. The change in slope is easier to separate from the color boundary in matcap.",
+        "A narrow, almost upright slot reaches a small change in the bottom edge. The slot widens unevenly toward its upper end.",
+        "The second break slopes toward the first but ends higher. Its dark streak is longer in texture than the sharpest part of the geometric notch."
+      ],
+      "limits": "The wedge profile is robust. The colored bands do not consistently map onto changes in relief. Thin projections and streaks on the underside may come from the scan setup. The data do not establish a beak or a suture.",
+      "outline": 0,
+      "compare": "TD-001",
+      "comparison": "The long horizontal lip on TD-001 contrasts with the short, steep breaks here. Match the slopes before testing whether any pair of features is comparable.",
+      "chords": [
+        "A–B   24.6 mm",
+        "C–D   51.1 mm"
+      ],
+      "method": "Fieldwork Studio · 25 Dec 2026 · 394,319 vertices · 742,175 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.",
+      "trace": "Front",
+      "title": "Bestscanembedded",
+      "subject": "Right",
+      "scale": "Longest axis · 10 in (254 mm)",
+      "caution": "Distances join selected surface points. They depend on placement and the reported maximum span.",
+      "marks": [
+        {
+          "label": "Blunt inset block",
+          "key": "A",
+          "position": [
+            0.11675586144484146,
+            0.08115693194872949,
+            0.03585588363656501
+          ],
+          "view": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The blunt, roughly rectangular area is set inside a U-shaped border. The border remains in neutral matte even though the strong brown contrast disappears.",
+          "angle": "Right"
+        },
+        {
+          "label": "Steep adjoining face",
+          "key": "B",
+          "position": [
+            0.1150304912938504,
+            0.07670619798254406,
+            0.007863476237960873
+          ],
+          "view": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The surface rises along a steep diagonal face just beyond A. The change in slope is easier to separate from the color boundary in matcap.",
+          "angle": "Right"
+        },
+        {
+          "label": "Upright slot",
+          "key": "C",
+          "position": [
+            0.025887288437860926,
+            0.06408380975484604,
+            0.07865311276583231
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "A narrow, almost upright slot reaches a small change in the bottom edge. The slot widens unevenly toward its upper end.",
+          "angle": "Front"
+        },
+        {
+          "label": "Sloping notch",
+          "key": "D",
+          "position": [
+            0.08312730032657997,
+            0.07712446224307878,
+            0.07270736120808785
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "The second break slopes toward the first but ends higher. Its dark streak is longer in texture than the sharpest part of the geometric notch.",
+          "angle": "Front"
+        }
+      ],
+      "orbit": [
+        "Wedge profile",
+        "Follow the steep end around to its tapering opposite edge."
+      ],
+      "clips": [
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/01-d8316a9526ba5184.mp4",
+          "sha256": "d8316a9526ba51843c1415dcc332427ff918614442332218e58ede8bf3a04587",
+          "seconds": 12,
+          "size": 2243615,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-0-47989cdcfd3c.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/02-98aae4b7799ed627.mp4",
+          "sha256": "98aae4b7799ed62715fc9d924026ad125aaf9ee7f0cd9b71c2a2bdb9e3b898d7",
+          "seconds": 6,
+          "size": 1245917,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-1-af19d395bf1a.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/03-06abfe187a384f18.mp4",
+          "sha256": "06abfe187a384f185df18eddfcf6729898cb7a1bf1c1982f382f51fbca84f6b5",
+          "seconds": 6,
+          "size": 1322713,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-2-83b5a3289fff.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/04-87d2b7d013771908.mp4",
+          "sha256": "87d2b7d013771908209a8039506ca1766677bd9c1b07abad5fa66b06241a95fa",
+          "seconds": 6,
+          "size": 1810937,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-3-c958e778a94c.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/05-da585a6692812187.mp4",
+          "sha256": "da585a669281218785f95a21e38d4e024bfc3ae35a81b21bd41257a9bec72086",
+          "seconds": 6,
+          "size": 1000919,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-4-0f96e77923ee.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/06-0f413df2ce1e386a.mp4",
+          "sha256": "0f413df2ce1e386a0351e1460dbf389a0588d41096d0f5c03fcd27c5f0f20895",
+          "seconds": 5,
+          "size": 4537928,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-mesh-7ad7dfa85515.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005/07-afdd44c85ed63ddc.mp4",
+          "sha256": "afdd44c85ed63ddc4c7a8cf665ea127f476cf72086280765f5860d4f4e3a2599",
+          "seconds": 5,
+          "size": 172493,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-6-c4b536a2edc5.webm"
+        }
+      ],
+      "archive": {
+        "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-005-study-2eb69234f86e.zip",
+        "sha256": "2eb69234f86e4d6db4dac2c295ac7571779d66a8cc16fd7c59221ec30614711e",
+        "size": 34263961
+      }
+    },
+    {
+      "id": "TD-006",
+      "vertices": 375125,
+      "faces": 688371,
+      "fingerprint": "7f0aebd78c2e45423319f8cd39580fd27d781a6dad240ec0c15a9ea6fb7d46f0",
+      "headline": "An oval recess above a lower shelf",
+      "lead": "The dark oval near the right end in Front remains a hollow in neutral matte. In Top, a smaller lobe projects past a narrow, uneven junction with the broader surface.",
+      "findings": [
+        "The oval has a sharply defined upper lip and a sloping floor in the scan. The surrounding granular surface continues around its edge. Removing the texture reduces the dark contrast but leaves the depression visible.",
+        "Below the oval a low shelf tracks toward the outer end. Its shadow changes sides under low light. The strip between the shelf and the oval stays raised.",
+        "From above, a transverse step runs across the junction. A short triangular rise interrupts the step on the left. The boundary is easiest to follow where the silhouette narrows.",
+        "The smaller lobe has a rounded central mound and a rough fringe. Several contrasting grains cross its surface. The most conspicuous color spots do not all have a matching depression."
+      ],
+      "limits": "A and B give a repeatable way to orient the end proposed as a snout. They do not show a paired nasal passage. The junction at C does not establish a head and shell. The physical scale is unknown. Record a measured span between identifiable endpoints before comparing size.",
+      "outline": 4,
+      "compare": "TD-007",
+      "comparison": "Turtlemorter shows an oval above a shelf in Front. MacDaddy presents two adjacent hollows near the tip in Top. Comparing their visible rims does not establish that the structures correspond.",
+      "chords": [
+        "A–B   0.02475 model units",
+        "C–D   0.05722 model units"
+      ],
+      "method": "Fieldwork Studio · 25 Dec 2026 · 375,125 vertices · 688,371 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.",
+      "trace": "Top",
+      "title": "Turtlemorter",
+      "subject": "Front",
+      "scale": "Scale unknown · model units",
+      "caution": "These raw coordinates have no verified conversion to millimeters.",
+      "marks": [
+        {
+          "label": "Oval at the narrow end",
+          "key": "A",
+          "position": [
+            0.04360753138747504,
+            -0.05030258297306497,
+            0.16196496607088368
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "The oval has a sharply defined upper lip and a sloping floor in the scan. The surrounding granular surface continues around its edge. Removing the texture reduces the dark contrast but leaves the depression visible.",
+          "angle": "Front"
+        },
+        {
+          "label": "Lower shelf",
+          "key": "B",
+          "position": [
+            0.04245894164905509,
+            -0.0705950611078777,
+            0.17608387449763485
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "Below the oval a low shelf tracks toward the outer end. Its shadow changes sides under low light. The strip between the shelf and the oval stays raised.",
+          "angle": "Front"
+        },
+        {
+          "label": "Near edge of the broad body",
+          "key": "C",
+          "position": [
+            -0.03474282339963007,
+            -0.034037161774340845,
+            0.11119178210904207
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "From above, a transverse step runs across the junction. A short triangular rise interrupts the step on the left. The boundary is easiest to follow where the silhouette narrows.",
+          "angle": "Top"
+        },
+        {
+          "label": "Small projecting lobe",
+          "key": "D",
+          "position": [
+            0.012040005783912774,
+            -0.021888566264033127,
+            0.14182319937820625
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The smaller lobe has a rounded central mound and a rough fringe. Several contrasting grains cross its surface. The most conspicuous color spots do not all have a matching depression.",
+          "angle": "Top"
+        }
+      ],
+      "orbit": [
+        "The narrower projection",
+        "Watch the change in height where the small lobe joins the body."
+      ],
+      "clips": [
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/01-54726c72a8dc5cf7.mp4",
+          "sha256": "54726c72a8dc5cf7715a542ebe3ff20d67a17dd9cca9fe67fa6bffa76706f0c4",
+          "seconds": 12,
+          "size": 4273141,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-0-07d0629f0122.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/02-e3259bd27b1ae92e.mp4",
+          "sha256": "e3259bd27b1ae92ee6ac088c15cf44f46c178049e375301c1d7f018d064b7c15",
+          "seconds": 6,
+          "size": 1335558,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-1-1110ab3438cf.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/03-5b9a4c1546221ca5.mp4",
+          "sha256": "5b9a4c1546221ca5138875b1fae58aa01e4eed9f4134b663ce128e22b414d149",
+          "seconds": 6,
+          "size": 1314229,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-2-e637236c99c8.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/04-501a90ce4bc808f7.mp4",
+          "sha256": "501a90ce4bc808f7d42cac6b2cec67a1485a4e8a803c538611189ea9b0e1fc16",
+          "seconds": 6,
+          "size": 1731209,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-3-b9ea9c72054a.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/05-9917e513abfbd61d.mp4",
+          "sha256": "9917e513abfbd61ddd4d82842bc7249ee198ce1527702831ed3d74cba91b05fb",
+          "seconds": 6,
+          "size": 1131170,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-4-66172bdab223.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/06-10dc38d4a9ae76ba.mp4",
+          "sha256": "10dc38d4a9ae76ba8f9b3bb34e64cb0e594d0b17e19cad58d67a7932e005a6c9",
+          "seconds": 5,
+          "size": 4867045,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-mesh-45852382f517.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006/07-dd5c37e1d08a68b0.mp4",
+          "sha256": "dd5c37e1d08a68b0b8427bbdbf62c1454a820254a5de42016d7754f4e399ad17",
+          "seconds": 5,
+          "size": 245201,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-6-81ffd05a8b84.webm"
+        }
+      ],
+      "archive": {
+        "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-006-study-9ce31aa2c7d0.zip",
+        "sha256": "9ce31aa2c7d0b7181ac3e42b7653041ca297ae99f27b649c57ab4d866dc99f51",
+        "size": 40250339
+      }
+    },
+    {
+      "id": "TD-007",
+      "vertices": 461493,
+      "faces": 855218,
+      "fingerprint": "bd968330505a856cbf39359d00ee579c9e457f079fa23a1c4e37d39f8d792ef5",
+      "headline": "Two hollows across a raised divide",
+      "lead": "Top gives the clearest view of the pair near the narrow tip. Front looks toward the opposite broad face, where a second, smaller pair sits among scattered pits. Keep the two groups separate.",
+      "findings": [
+        "The left hollow in Top opens more broadly toward the camera. Its outline is angular along one side and curved along the other. The inner wall steepens toward the divide.",
+        "The right hollow appears narrower from this angle. During the tilt, the raised strip between the hollows hides part of its margin. Both depressions remain in matte.",
+        "On the broad face, an upright pit sits above and to the left of D. Smaller depressions are scattered above it. This is a different area from the tip cluster in the earlier study.",
+        "Below and right of C is a rounder pit. Its rim survives the switch from texture to normals. A short raised bridge separates the two."
+      ],
+      "limits": "The earlier C1 and C2 picks and the new A and B picks land at different places on sloping walls. The chords depend on point placement. They do not measure a tunnel or establish paired anatomy, tooth impact or healing. The original P and C series remains available with its measurements.",
+      "outline": 4,
+      "compare": "TD-006",
+      "comparison": "Use Top here and Front on Turtlemorter to test the effect of a raised edge on a dark oval. Only this view of MacDaddy shows a pair across a high central divide.",
+      "chords": [
+        "A–B   34.5 mm",
+        "C–D   15.9 mm"
+      ],
+      "method": "Fieldwork Studio · 25 Dec 2026 · 461,493 vertices · 855,218 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.",
+      "trace": "Top",
+      "title": "MacDaddy",
+      "subject": "Top",
+      "scale": "Longest axis · 14 in (355.6 mm)",
+      "caution": "Distances join selected surface points. They depend on placement and the reported maximum span.",
+      "marks": [
+        {
+          "label": "Left hollow in the top view",
+          "key": "A",
+          "position": [
+            -0.009758530142055528,
+            0.15206301258448007,
+            0.15376987249158863
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The left hollow in Top opens more broadly toward the camera. Its outline is angular along one side and curved along the other. The inner wall steepens toward the divide.",
+          "angle": "Top"
+        },
+        {
+          "label": "Right hollow in the top view",
+          "key": "B",
+          "position": [
+            0.02599214494565029,
+            0.1442620828870924,
+            0.16229632673202624
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The right hollow appears narrower from this angle. During the tilt, the raised strip between the hollows hides part of its margin. Both depressions remain in matte.",
+          "angle": "Top"
+        },
+        {
+          "label": "Small upright pit",
+          "key": "C",
+          "position": [
+            -0.008068979982571688,
+            0.20998700234260337,
+            0.42874822845021565
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "On the broad face, an upright pit sits above and to the left of D. Smaller depressions are scattered above it. This is a different area from the tip cluster in the earlier study.",
+          "angle": "Front"
+        },
+        {
+          "label": "Lower round pit",
+          "key": "D",
+          "position": [
+            0.003850881738594143,
+            0.20033938790680444,
+            0.43683035513137713
+          ],
+          "view": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "note": "Below and right of C is a rounder pit. Its rim survives the switch from texture to normals. A short raised bridge separates the two.",
+          "angle": "Front"
+        }
+      ],
+      "extra": "The earlier 11 landmarks and 13 chords follow the new entries in this record. The earlier central C1 to C2 chord was about 15.1 mm. The present 34.5 mm chord uses different points exposed to the Top camera. Neither number gives the diameter of a hollow.",
+      "orbit": [
+        "From high end to narrow tip",
+        "Look for two broad hollows as the pointed end turns toward you."
+      ],
+      "clips": [
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/01-f57aaea372c0adc3.mp4",
+          "sha256": "f57aaea372c0adc36ad36dc08d8878b9b7133e308b97adc9d17d2ba4fb2b3a4e",
+          "seconds": 12,
+          "size": 1853261,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-0-1185dab7930e.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/02-fb098bc33f5d6fcd.mp4",
+          "sha256": "fb098bc33f5d6fcd3976f5956a9c043d46458681f066dfca08fcbf480c2b39c6",
+          "seconds": 6,
+          "size": 838323,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-1-8793d2ccb253.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/03-f3cc2d735df91107.mp4",
+          "sha256": "f3cc2d735df91107ae57d371fbd37bb313cf7ead101be50e78e7443dbdbdca3e",
+          "seconds": 6,
+          "size": 1243271,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-2-dc5222dd2ee6.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/04-e5d412bf3676bde1.mp4",
+          "sha256": "e5d412bf3676bde1e757b8705a3ee4f7ebe86949aa6887c2ac1ea0b1d3bd32d0",
+          "seconds": 6,
+          "size": 1568727,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-3-a4a6ce84479c.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/05-3f8660f3c6f2d915.mp4",
+          "sha256": "3f8660f3c6f2d91557899bf2697a8bb63e95a7b1a9b49933d596c76dc4431b26",
+          "seconds": 6,
+          "size": 1055041,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-4-fc999b00f3a7.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/06-d7658cde11aa2fb0.mp4",
+          "sha256": "d7658cde11aa2fb0e9dddb8caafe615f9c70ff31bc7f24cff9d910bcefa5d593",
+          "seconds": 5,
+          "size": 5755019,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-mesh-9ada2cd11ec9.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007/07-8f8af226420df0ac.mp4",
+          "sha256": "8f8af226420df0ac166a1cc3b10217845a6dfbe13698a3b2f11116bf0cba4b36",
+          "seconds": 5,
+          "size": 103705,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-6-1fb001dbdeba.webm"
+        }
+      ],
+      "archive": {
+        "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-007-study-b6c0b9fa7930.zip",
+        "sha256": "b6c0b9fa79306dfb46ce7454570768d9eeaf90bbe4743166cf333bda49c8309f",
+        "size": 29607331
+      }
+    },
+    {
+      "id": "TD-008",
+      "vertices": 188273,
+      "faces": 362314,
+      "fingerprint": "719a722fe1ffa06d2a9491a154903e557b4df0963e512e97edb471a75c389c1f",
+      "headline": "A deep notch in a thin, curved form",
+      "lead": "The side notch is easy to miss in profile. From Top and Bottom it cuts deeply into one edge. A branching crease crosses the underside on the opposite side of the bend.",
+      "findings": [
+        "The inner edge of the notch curves into a rounded return. It is visible from both broad faces and persists in the silhouette.",
+        "Just below the inward turn, the edge projects as a short lip. A tilt makes it overlap the farther edge, explaining why the notch nearly disappears in profile.",
+        "In Bottom, a short, sharp diagonal groove meets the wider, shallower curved line. The narrow groove changes much more abruptly in normals.",
+        "Farther across the underside the broad trough bends toward the perimeter. A second narrow line approaches it from the right. The main bend remains in matte."
+      ],
+      "limits": "The outline and broad bend are more reliable guides than the fine dark streaks on the underside. Some streaks terminate at tiny point-like features. Check those areas on the object before interpreting cracks, sutures or attachment sites.",
+      "outline": 4,
+      "compare": "TD-004",
+      "comparison": "The deep inward turn is clearest on a broad face. On 300head2 the gap is between projecting ledges at two heights, visible in profile. These are different geometric arrangements.",
+      "chords": [
+        "A–B   47.0 mm",
+        "C–D   80.5 mm"
+      ],
+      "method": "Fieldwork Studio · 25 Dec 2026 · 188,273 vertices · 362,314 triangles. Reviewed in nine orientations with the original texture and sculpting matcap. Checked neutral matte, surface normals, wireframe, silhouette, catalog, three-point, overhead, rim and opposing 8° keys. Magnetic outline follows the projected perimeter. X, Y and Z clipping only hide the surface. The linked comparison uses independent framing. View names follow scan axes.",
+      "trace": "Top",
+      "title": "Bowser",
+      "subject": "Top",
+      "scale": "Longest axis · 15 in (381 mm)",
+      "caution": "Distances join selected surface points. They depend on placement and the reported maximum span.",
+      "marks": [
+        {
+          "label": "Inside the side notch",
+          "key": "A",
+          "position": [
+            -0.04377088931804974,
+            0.04073810961936564,
+            -0.05586871620455349
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "The inner edge of the notch curves into a rounded return. It is visible from both broad faces and persists in the silhouette.",
+          "angle": "Top"
+        },
+        {
+          "label": "Short lip below the notch",
+          "key": "B",
+          "position": [
+            -0.07652519097660493,
+            0.04643910093695791,
+            -0.024602424998182194
+          ],
+          "view": [
+            0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "Just below the inward turn, the edge projects as a short lip. A tilt makes it overlap the farther edge, explaining why the notch nearly disappears in profile.",
+          "angle": "Top"
+        },
+        {
+          "label": "Branch in the long crease",
+          "key": "C",
+          "position": [
+            0.009208215304467884,
+            0.02061221829408899,
+            0.04120517304027365
+          ],
+          "view": [
+            -0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "In Bottom, a short, sharp diagonal groove meets the wider, shallower curved line. The narrow groove changes much more abruptly in normals.",
+          "angle": "Bottom"
+        },
+        {
+          "label": "Far side of the bend",
+          "key": "D",
+          "position": [
+            0.0823370204296248,
+            0.0025588649543161236,
+            0.020365421658914133
+          ],
+          "view": [
+            -0.7071067811865475,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "note": "Farther across the underside the broad trough bends toward the perimeter. A second narrow line approaches it from the right. The main bend remains in matte.",
+          "angle": "Bottom"
+        }
+      ],
+      "orbit": [
+        "A notch through the outline",
+        "Watch the deep side notch appear and disappear as the edge turns."
+      ],
+      "clips": [
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/01-8e2a4d69ae689306.mp4",
+          "sha256": "8e2a4d69ae689306f577296c75da03583b983bec23aebf84c32120453bfb75bd",
+          "seconds": 12,
+          "size": 1961793,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-0-73cfadb23aae.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/02-19dd8de259775e4c.mp4",
+          "sha256": "19dd8de259775e4ceb2441c43ff2bb32b77712a28506e18a22fe7ae79bc8c330",
+          "seconds": 6,
+          "size": 793704,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-1-bd6ef560de56.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/03-0b3ca2ba8bf8bdbf.mp4",
+          "sha256": "0b3ca2ba8bf8bdbf816e9620378172ed159df897e86fe581913914142214029f",
+          "seconds": 6,
+          "size": 628985,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-2-2dd69b3947fa.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/04-66e22ab604db2d1a.mp4",
+          "sha256": "66e22ab604db2d1a60131d4784884edb18a1c8802803ef81d171db4ffa3fd708",
+          "seconds": 6,
+          "size": 1439314,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-3-eb5b52792dec.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/05-12f64c05ba6fc02f.mp4",
+          "sha256": "12f64c05ba6fc02f04e9a47b95a042616fe4abcc7c27c4652584238d697f6fc3",
+          "seconds": 6,
+          "size": 657662,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-4-f8f2b1d04021.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/06-680f0899e9de8526.mp4",
+          "sha256": "680f0899e9de852654aeffe90391722cfcd00b0219b2b0a9d2129c64ed4d80ac",
+          "seconds": 5,
+          "size": 3489413,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-mesh-39d6b7291d6a.webm"
+        },
+        {
+          "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008/07-1f5e0227273ec99b.mp4",
+          "sha256": "1f5e0227273ec99bf224eea39fba8e3875d405808353f19fef4dd8641be3318b",
+          "seconds": 5,
+          "size": 87574,
+          "alternate": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-6-7ee80f451601.webm"
+        }
+      ],
+      "archive": {
+        "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/TD-008-study-af1c6a183bb5.zip",
+        "sha256": "af1c6a183bb50c3084c1de2145437717502e0554a5aa15cde51c73fd177c0f0d",
+        "size": 24191742
+      }
+    }
+  ],
+  "tour": {
+    "src": "https://pub-ee29ee8d5c934b6d97bd0be2926bf31d.r2.dev/diagnostics/2026-12/Fieldwork-tour-51542e47c96f.mp4",
+    "sha256": "51542e47c96f42f2c36e04f61129d9eb37d244b7d7209dd0a56436cb7fc4c097",
+    "size": 74863092
+  },
+  "names": [
+    "Front",
+    "Right",
+    "Back",
+    "Left",
+    "Top",
+    "Bottom",
+    "Three-quarter",
+    "Reverse oblique",
+    "Low oblique"
+  ]
+}

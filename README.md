@@ -2,6 +2,14 @@
 
 [Open Fieldwork](https://travisty001.github.io/fieldwork-gallery/) to inspect and compare 3D specimens. The hosted catalog uses external model storage. A local GLB can also be opened in the browser.
 
+## Diagnostic plates and public notes
+
+[Browse the surface studies](https://travisty001.github.io/fieldwork-gallery/study/) without loading a GLB. Choose a model, play an individual clip or watch the complete tour. The plate sets include surface modes, lighting, nine camera angles, centered sections, measurements and linked comparisons. Each archive contains a Fieldwork JSON record, clips and full-resolution exports.
+
+On the workbench, open **Notes → Published study**. Select a landmark to pause rotation and frame its original surface position. **Hide study marker** removes that overlay. These observations stay separate from editable browser records. Export existing notes before using the standard JSON import, which replaces a local record.
+
+The study index in `public/study/catalog.json` links clips and stills to GLB fingerprints. The workbench only shows a study for the matching file. The primary stream is H.264 MP4 with an AV1 WebM fallback. Each scan uses its own axes and framing. Measurements are straight chords between selected points, with scale derived from the owner's reported length where available. Turtlemorter remains uncalibrated. Surface interpretation is provisional.
+
 ## Standard refinement
 
 The viewer opens the current TD-001. The [comparison page](https://travisty001.github.io/fieldwork-gallery/compare.html) also reads the legacy TD-001 texture.
